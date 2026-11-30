@@ -56,6 +56,22 @@
 
 驗收標準：`left >= 0`、`right <= width`，且截圖看過一次。
 
+## 新增字型（Google Fonts）前要驗的兩件事
+
+1. **是不是繁體字集**：`https://fonts.google.com/metadata/fonts` 抓下來，篩 `subsets` 含 `chinese-traditional` 的家族。
+   只標 `chinese-simplified` 的（例如馬善政、ZCOOL 系列）在繁體字上會缺字——實測 30 個常用字就缺 17–18 個。
+2. **缺不缺字**：用官方 `text=` 參數把字縮成子集，再用 fontTools 讀 cmap，就知道哪幾個字沒有：
+
+```python
+css = get("https://fonts.googleapis.com/css2?family=<Family>&text=" + quote(corpus))
+font = TTFont(BytesIO(get(re.search(r"url\((https://[^)]+)\)", css).group(1))))
+cmap = set().union(*(set(t.cmap) for t in font["cmap"].tables))
+miss = "".join(c for c in corpus if ord(c) not in cmap)   # 空字串＝全都有
+```
+
+`text=` 一次送太多字會被截斷，分批（每批 100–120 字）送。語料直接拿 `index.html` 裡所有 CJK 字元最準（範本與介面用得到的字）。
+日系的 Dela Gothic One／Potta One／Rampart One 就是在這一步刷掉的（缺「籲、囍」，其他字也零星缺）。
+
 ## 已踩過的坑
 
 - **匯出 PNG／JPG 只認「本機安裝」的字型**：匯出走 SVG＋foreignObject，SVG 當圖片載入時不會載入外部字型，思源／霞鶩／粉圓／日系字都會退回系統字型。列印與存 PDF 不受影響。

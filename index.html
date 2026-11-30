@@ -1028,6 +1028,93 @@ const TPLS = {
       <path d="M0 0H210L150 200H0Z" fill="#facc15"/><path d="M1120 0H910L970 200H1120Z" fill="#facc15"/>
       <path d="M230 22H890M230 178H890" stroke="#fde047" stroke-width="4"/>`, 1120, 200),
     [['熱烈慶祝　活動圓滿成功', 21, 6.8, '#ffffff']]],
+  '咖啡午茶': [['p', 2, 2, 5, '#f5ebe0'],
+    art(`<rect width="400" height="574" fill="#f5ebe0"/>
+      <path d="M56 490V210A144 144 0 0 1 344 210V490Z" fill="#e6ccb2"/>
+      <rect x="148" y="348" width="104" height="68" rx="20" fill="#6f4e37"/>
+      <path d="M252 364h18a16 16 0 0 1 0 32h-18" fill="none" stroke="#6f4e37" stroke-width="8"/>
+      <rect x="130" y="418" width="140" height="10" rx="5" fill="#bc6c25"/>
+      <path d="M174 334q-6-12 0-24M200 330q-6-12 0-24M226 334q-6-12 0-24" fill="none" stroke="#8c6d53" stroke-width="4" stroke-linecap="round"/>`),
+    [['CAFE TIME', 6, 4.5, '#8c6d53'],
+     ['午後咖啡時光', 17, 11.5, '#432818', { font: '"Noto Serif TC",serif' }],
+     ['手沖單品 × 手作甜點', 30, 5.2, '#6f4e37'],
+     ['任選飲品＋蛋糕 折 30 元', 41, 6, '#bc6c25'],
+     ['每日 14:00 – 17:00 供應', 88, 4.6, '#6f4e37']]],
+  '手搖飲品': [['p', 2, 2, 5, '#fef9c3'],
+    art(`<defs>${dots('d', '#84cc16', 16, 3)}</defs><rect width="400" height="574" fill="#fef9c3"/>
+      <path d="M0 360L400 280V574H0Z" fill="#15803d"/><circle cx="330" cy="80" r="100" fill="url(#d)" opacity=".45"/>
+      <circle cx="200" cy="240" r="118" fill="#ffffff" stroke="#84cc16" stroke-width="8"/>
+      <circle cx="310" cy="340" r="54" fill="#f97316" stroke="#fff" stroke-width="5"/>`),
+    [['新品上市', 7, 10, '#15803d', { warp: 'arcUp', wa: 24 }],
+     ['翡翠檸檬綠', 26, 12.5, '#15803d', { font: '"Huninn","Yuanti TC",sans-serif' }],
+     ['第二杯半價', 44, 7.5, '#f97316'],
+     ['$55', 56, 8.5, '#ffffff', { left: 71.5 }],
+     ['清涼解渴・現點現泡', 82, 6.2, '#fef08a']]],
+  '社團招生': [['p', 2, 2, 5, '#1d4ed8'],
+    art(`<rect width="400" height="574" fill="#1d4ed8"/>
+      <path d="M0 0H400V190L0 260Z" fill="#1e3a8a"/>
+      <rect x="28" y="250" width="344" height="170" rx="18" fill="#bef264"/>
+      <circle cx="340" cy="60" r="32" fill="#fde047"/><circle cx="54" cy="490" r="24" fill="#38bdf8"/>
+      <path d="M300 480l36-20-12 40z" fill="#f472b6"/>`),
+    [['NEW MEMBERS WANTED', 6, 4.4, '#bef264'],
+     ['社團招生中', 15, 14.5, '#ffffff', { rot: -4 }],
+     ['熱血招募', 46, 15, '#1e3a8a'],
+     ['不限科系・零基礎歡迎', 63, 5.8, '#1e3a8a'],
+     ['迎新茶會｜9/18（四）18:30', 78, 5, '#fde047'],
+     ['活動中心 202 室', 85, 5.5, '#ffffff']]],
+  '運動賽事': [['p', 2, 2, 5, '#0f172a'],
+    art(`<defs>${grad('g', '#0f172a', '#1e293b')}</defs>${BG}
+      <path d="M0 160L400 40V120L0 240Z" fill="#f97316"/><path d="M0 260L400 140V190L0 310Z" fill="#ef4444"/>
+      <path d="M40 430H360" stroke="#f97316" stroke-width="5"/><circle cx="330" cy="490" r="44" fill="none" stroke="#334155" stroke-width="8"/>`),
+    [['2026 ANNUAL CUP', 6, 4.5, '#94a3b8'],
+     ['熱血開戰', 24, 18, '#ffffff', { fill: 'linear|90|50|#fde047|#f97316|#ffffff', rot: -6 }],
+     ['校園三對三籃球賽', 52, 8.5, '#ffffff'],
+     ['冠軍獎金 10,000 元', 64, 7.5, '#f97316'],
+     ['報名截止 10/15・免費參加', 82, 5, '#cbd5e1']]],
+  '講座課程': [['p', 2, 2, 5, '#f8fafc'],
+    art(`<rect width="400" height="574" fill="#f8fafc"/>
+      <rect width="400" height="190" fill="#0f766e"/><rect x="36" y="168" width="90" height="10" fill="#f43f5e"/>
+      <rect x="32" y="340" width="336" height="180" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>`),
+    [['WORKSHOP & TALK', 5, 4.2, '#99f6e4', { left: 9 }],
+     ['專題講座', 14, 13, '#ffffff', { left: 9 }],
+     ['打造你的個人品牌', 39, 10, '#0f172a', { left: 9 }],
+     ['主講｜林○○ 資深設計師', 63, 4.8, '#334155', { left: 13 }],
+     ['時間｜11/08（六）14:00–16:30', 71, 4.8, '#334155', { left: 13 }],
+     ['地點｜圖書館 3F 演講廳・免費報名', 79, 4.5, '#0f766e', { left: 13 }]]],
+  '節慶賀歲': [['p', 2, 2, 5, '#991b1b'],
+    art(`<defs>${grad('g', '#dc2626', '#7f1d1d', 1)}</defs>${BG}
+      <rect x="18" y="18" width="364" height="538" fill="none" stroke="#f6c453" stroke-width="4"/>
+      <rect x="28" y="28" width="344" height="518" fill="none" stroke="#f6c453" stroke-width="1.5"/>
+      <circle cx="200" cy="88" r="24" fill="#f6c453" opacity=".25"/><circle cx="80" cy="480" r="38" fill="#f6c453" opacity=".15"/>
+      <circle cx="320" cy="480" r="38" fill="#f6c453" opacity=".15"/>`),
+    [['恭賀新禧', 14, 15, '#f6c453', { font: '"Noto Serif TC",serif', vert: 1, left: 26 }],
+     ['新春快樂', 14, 15, '#ffffff', { font: '"Noto Serif TC",serif', vert: 1, left: 56 }],
+     ['萬事如意・闔家平安', 76, 6.5, '#fde047', { font: '"Noto Serif TC",serif' }],
+     ['2026 歲次丙午', 86, 4.8, '#f6c453']]],
+  '協尋啟事': [['p', 2, 2, 5, '#fef08a'],
+    art(`<rect width="400" height="574" fill="#fef08a"/>
+      <rect x="20" y="20" width="360" height="90" rx="10" fill="#dc2626"/>
+      <rect x="36" y="130" width="328" height="230" rx="12" fill="#ffffff" stroke="#9ca3af" stroke-width="3" stroke-dasharray="10 8"/>
+      <rect x="20" y="380" width="360" height="174" rx="12" fill="#ffffff" stroke="#111827" stroke-width="3"/>`),
+    [['協尋啟事', 6.5, 14, '#ffffff'],
+     ['請將照片拖放到此框內', 40, 4.8, '#6b7280'],
+     ['特徵｜橘白貓・戴藍色項圈', 69, 5.2, '#111827', { left: 10 }],
+     ['走失地點｜○○公園附近', 77, 5.2, '#111827', { left: 10 }],
+     ['聯絡｜0912-345-678（尋獲必有重謝）', 86, 4.4, '#dc2626', { left: 10 }]]],
+  '開業大吉': [['p', 2, 2, 5, '#064e3b'],
+    art(`<defs>${grad('g', '#065f46', '#022c22', 1)}${dots('d', '#fbbf24', 22, 2.5)}</defs>${BG}
+      <circle cx="70" cy="80" r="80" fill="url(#d)" opacity=".35"/><circle cx="330" cy="500" r="90" fill="url(#d)" opacity=".35"/>
+      <path d="M52 470V210A148 148 0 0 1 348 210V470Z" fill="none" stroke="#fbbf24" stroke-width="4"/>`),
+    [['GRAND OPENING', 8, 4.6, '#fde047'],
+     ['盛大開幕', 26, 15, '#fbbf24', { font: '"Noto Serif TC",serif' }],
+     ['全新品牌・隆重登場', 48, 6.2, '#ffffff'],
+     ['開幕首週 全面 85 折', 64, 7.5, '#fde047'],
+     ['打卡再送精美小禮一份', 78, 5, '#a7f3d0']]],
+  '特賣橫幅': [['l', 4, 1, 5, '#facc15'],
+    art(`<rect width="1120" height="200" fill="#facc15"/>
+      <path d="M0 0H180L110 200H0Z" fill="#dc2626"/><path d="M1120 0H940L1010 200H1120Z" fill="#dc2626"/>
+      <path d="M190 16H930M190 184H930" stroke="#111827" stroke-width="6"/>`, 1120, 200),
+    [['週年慶全面８折起　滿千送百', 21, 6.6, '#111827', { stroke: 1 }]]],
 };
 for (const name in TPLS) {
   const b = document.createElement('button');

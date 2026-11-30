@@ -3,9 +3,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>海報輸出</title>
+<meta name="description" content="免安裝的網頁海報編輯器：內建 60 多款範本、文字藝術、形狀與 QR 碼，A4／A3 分割列印成大海報，或直接存成 PDF、匯出 PNG。">
+<meta name="theme-color" content="#eceef3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="海報輸出 — 網頁海報編輯器">
+<meta property="og:description" content="內建 60 多款範本，A4 分割列印成任意大小海報，或存成 PDF／PNG。內容自動存在瀏覽器。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d6336c'/%3E%3Crect x='7' y='7' width='18' height='18' rx='3' fill='%23fff'/%3E%3C/svg%3E">
 <!-- 免費字型（SIL OFL 授權）由 Google Fonts 提供：只在用到時才下載該字的那一小塊；離線時退回系統字型 -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@400;700;900&family=LXGW+WenKai+TC:wght@400;700&family=Huninn&family=Iansui&family=Dela+Gothic+One&family=Potta+One&family=Rampart+One&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@400;700;900&family=LXGW+WenKai+TC:wght@400;700&family=Huninn&family=Iansui&family=Dela+Gothic+One&family=Potta+One&family=Rampart+One&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@400;700;900&family=LXGW+WenKai+TC:wght@400;700&family=Huninn&family=Iansui&family=Dela+Gothic+One&family=Potta+One&family=Rampart+One&display=swap"></noscript>
 <style id="page"></style>
 <style>
 *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -161,6 +168,8 @@ body[data-pp=top] #panel{order:-1;width:auto;max-height:44vh;display:flex;gap:10
 body[data-pp=top] #panel section{flex:0 0 268px;margin:0}
 body[data-pp=top] #warn:empty{display:none}
 body[data-pp=top] #warn{flex:0 0 160px}
+/* 手機上畫布先出現：面板排在畫布下方（須寫在 data-pp 規則之後才蓋得過 order:-1） */
+@media(max-width:720px){body[data-pp=left] #panel{order:0}}
 /* 圖片形狀圖框：前六種用圓角（可配白邊），後六種用裁切 */
 img[data-shape]{object-fit:cover}
 img[data-shape=round]{border-radius:8%}
@@ -272,7 +281,7 @@ details.sub summary{cursor:pointer;font-size:12px;color:var(--mut);user-select:n
 <div id="main">
 <div id="stage"><div id="wrap"><div id="poster" class="poster"></div><div id="empty"><span>從上方選「範本」快速開始<br>或點「＋文字」「＋圖片」「形狀」<br>也可直接拖放或 Ctrl/⌘+V 貼上圖片</span></div><div id="grid"></div><div id="guideX"></div><div id="guideY"></div><div id="marquee"></div><div id="selbox"><i data-h="rot" title="旋轉（Shift 每 15°）"></i><i data-h="nw"></i><i data-h="n"></i><i data-h="ne"></i><i data-h="e"></i><i data-h="se"></i><i data-h="s"></i><i data-h="sw"></i><i data-h="w"></i></div></div><div id="zoombar"><button id="zout" type="button" title="縮小">−</button><button id="zreset" type="button" title="重設縮放與位置">100%</button><button id="zin" type="button" title="放大">＋</button><button id="tnums" type="button" title="顯示分頁格號">格號</button></div></div>
 <div id="panel" data-kind="none">
-  <div id="warn"></div>
+  <div id="warn" role="status" aria-live="polite"></div>
   <div class="empty-tip">點選畫布上的物件即可編輯樣式與變形；未選取時可直接調整海報底色與版面。</div>
   <section class="need-sel">
   <h2>選取的物件</h2>
@@ -521,7 +530,10 @@ let zoom = 1, panX = 0, panY = 0, showTileNums = false;
 // 拼成 W×H 的成品（單位 mm）
 function tile([w, h], land, m, o, cols, rows) {
   const [pw, ph] = land ? [h, w] : [w, h];
-  const cw = pw - 2 * m, ch = ph - 2 * m, sx = cw - o, sy = ch - o;
+  const cw = pw - 2 * m, ch = ph - 2 * m;
+  // 重疊吃掉整張可印區時前進量會變負數（成品尺寸負的、畫布消失），先夾住
+  o = Math.min(o, Math.max(0, cw - 1), Math.max(0, ch - 1));
+  const sx = cw - o, sy = ch - o;
   return { pw, ph, m, o, cw, ch, sx, sy, cols, rows, W: sx * cols + o, H: sy * rows + o };
 }
 console.assert(tile(PAPER.A4, false, 5, 0, 2, 2).W === 400 && tile(PAPER.A4, false, 5, 0, 2, 2).H === 574
@@ -1176,7 +1188,7 @@ const TPLS = {
     art(`<defs>${grad('g', '#1e1b4b', '#312e81')}</defs>${BG}
       <path d="M0 0H170L120 200H0Z" fill="#fbbf24"/><path d="M1120 0H950L1000 200H1120Z" fill="#fbbf24"/>
       <path d="M190 22H930M190 178H930" stroke="#fbbf24" stroke-width="3"/>`, 1120, 200),
-    [['115 級畢業典禮　鵬程萬里・畢業快樂', 21, 6, '#ffffff', { font: '"Noto Serif TC",serif' }]]],
+    [['115 級畢業典禮　鵬程萬里・畢業快樂', 21, 5.1, '#ffffff', { font: '"Noto Serif TC",serif' }]]],
   '寒暑假營隊': [['p', 2, 2, 5, '#f0fdf4'],
     art(`<rect width="400" height="574" fill="#f0fdf4"/>
       <circle cx="340" cy="80" r="110" fill="#86efac" opacity=".5"/><circle cx="60" cy="500" r="120" fill="#fde047" opacity=".5"/>
@@ -1377,8 +1389,189 @@ const TPLS = {
      ['• 禁帶外食與寵物（導盲犬除外）', 60, 4.8, '#44403c', { left: 13 }],
      ['• 每人低消一杯飲品或一份餐點', 69, 4.8, '#44403c', { left: 13 }],
      ['營業時間｜10:00 – 21:00', 83, 5, '#78716c']]],
+  // ── 公部門（政令宣導與公告） ──
+  '防詐騙宣導': [['p', 2, 2, 5, '#0f172a'],
+    art(`<defs>${grad('g', '#0f172a', '#1e3a8a')}</defs>${BG}
+      <path d="${rays}" fill="#fff" opacity=".05"/>
+      <rect width="400" height="146" fill="#f59e0b"/>
+      <circle cx="336" cy="330" r="130" fill="#f59e0b" opacity=".08"/>
+      <rect x="34" y="252" width="332" height="90" rx="14" fill="#ffffff"/>
+      <rect x="34" y="360" width="332" height="90" rx="14" fill="#ffffff" opacity=".92"/>
+      <rect x="34" y="472" width="332" height="72" rx="36" fill="#dc2626"/>
+      <g fill="#f59e0b"><circle cx="62" cy="297" r="12"/><circle cx="62" cy="405" r="12"/></g>`),
+    [['反詐騙宣導', 4, 9.5, '#111827'], ['接到可疑電話・先掛再查', 26.5, 6, '#fbbf24'],
+     ['假冒檢警要求監管帳戶', 48, 5.2, '#111827', { left: 22 }],
+     ['假投資群組保證獲利', 66.5, 5.2, '#111827', { left: 22 }],
+     ['165 反詐騙專線', 85, 6.4, '#ffffff']]],
+  '垃圾分類回收': [['p', 2, 2, 5, '#ecfdf5'],
+    art(`<defs>${grad('g', '#ecfdf5', '#d1fae5')}</defs>
+      <rect width="400" height="574" fill="url(#g)"/>
+      <rect width="400" height="120" fill="#15803d"/>
+      <rect x="30" y="160" width="340" height="106" rx="16" fill="#ffffff" stroke="#86efac" stroke-width="4"/>
+      <rect x="30" y="290" width="340" height="106" rx="16" fill="#ffffff" stroke="#86efac" stroke-width="4"/>
+      <rect x="30" y="420" width="340" height="106" rx="16" fill="#ffffff" stroke="#86efac" stroke-width="4"/>
+      <g fill="#16a34a"><circle cx="76" cy="213" r="26"/><circle cx="76" cy="343" r="26"/><circle cx="76" cy="473" r="26"/></g>`),
+    [['垃圾分類・資源回收', 3.5, 8.2, '#ffffff'],
+     ['1', 35, 6, '#ffffff', { left: 16 }], ['一般垃圾｜每天清運', 34.8, 5.4, '#166534', { left: 29 }],
+     ['2', 57.5, 6, '#ffffff', { left: 16 }], ['資源回收｜週一、週四', 57.3, 5.4, '#166534', { left: 29 }],
+     ['3', 80, 6, '#ffffff', { left: 16 }], ['廚餘回收｜每天收運', 79.8, 5.4, '#166534', { left: 29 }],
+     ['請於晚上 7 點前放置指定地點', 92.5, 4.4, '#15803d']]],
+  '招標公告': [['p', 2, 2, 5, '#f8fafc'],
+    art(`<rect width="400" height="574" fill="#f8fafc"/>
+      <rect x="16" y="16" width="368" height="542" fill="none" stroke="#0f172a" stroke-width="3"/>
+      <rect x="26" y="26" width="348" height="522" fill="none" stroke="#0f172a"/>
+      <rect width="400" height="92" fill="#0f172a"/>
+      <path d="M46 132H354" stroke="#0f172a" stroke-width="2"/>
+      <path d="M46 470H354M46 512H354" stroke="#e2e8f0" stroke-width="2"/>`),
+    [['招標公告', 4, 8.6, '#ffffff'],
+     ['機關｜○○市政府 秘書處', 26, 4.8, '#0f172a', { left: 11 }],
+     ['標案｜○○活動場地布置採購案', 34, 4.6, '#0f172a', { left: 11 }],
+     ['預算｜新臺幣 120 萬元整', 42, 4.6, '#0f172a', { left: 11 }],
+     ['公告｜即日起 14 日', 50, 4.6, '#0f172a', { left: 11 }],
+     ['截止｜12/20（五）17:00', 58, 4.6, '#b91c1c', { left: 11 }],
+     ['開標｜12/21（六）10:00　3F 開標室', 66, 4.6, '#0f172a', { left: 11 }],
+     ['領標｜政府電子採購網免費下載', 74, 4.6, '#0f172a', { left: 11 }],
+     ['本案依政府採購法辦理，歡迎廠商踴躍投標', 88, 4.2, '#1d4ed8']]],
+  '停水通知': [['p', 2, 2, 5, '#fffbeb'],
+    art(`<defs><pattern id="h" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="18" height="36" fill="#111827"/><rect x="18" width="18" height="36" fill="#f59e0b"/></pattern></defs>
+      <rect width="400" height="574" fill="#fffbeb"/>
+      <rect width="400" height="34" fill="url(#h)"/><rect y="540" width="400" height="34" fill="url(#h)"/>
+      <rect x="26" y="66" width="348" height="430" fill="#ffffff" stroke="#111827" stroke-width="4"/>
+      <rect x="26" y="66" width="348" height="96" fill="#f59e0b"/>
+      <path d="M46 246H354" stroke="#f59e0b" stroke-width="3"/>`),
+    [['停水通知', 8, 10.5, '#111827'],
+     ['影響區域｜○○路 1–99 號、△△街全區', 31, 4.4, '#111827', { left: 9 }],
+     ['停水時間｜12/05（五）09:00 – 17:00', 39, 4.6, '#b45309', { left: 9 }],
+     ['請提前儲水備用', 48, 7.6, '#111827'],
+     ['• 復水初期請先放水排氣', 62, 4.8, '#374151', { left: 9 }],
+     ['• 大樓加壓馬達請關閉電源', 69, 4.8, '#374151', { left: 9 }],
+     ['• 造成不便，敬請見諒', 76, 4.8, '#374151', { left: 9 }],
+     ['洽詢｜1910 台灣自來水公司', 82, 4.6, '#1d4ed8', { left: 9 }]]],
+  '地震保命三步驟': [['p', 2, 2, 5, '#7f1d1d'],
+    art(`<defs>${grad('g', '#7f1d1d', '#450a0a', 1)}</defs>${BG}
+      <circle cx="200" cy="196" r="150" fill="#dc2626" opacity=".35"/>
+      <g fill="#fff"><rect x="24" y="326" width="108" height="146" rx="16"/><rect x="146" y="326" width="108" height="146" rx="16"/><rect x="268" y="326" width="108" height="146" rx="16"/></g>
+      <g fill="#dc2626"><rect x="24" y="326" width="108" height="30" rx="15"/><rect x="146" y="326" width="108" height="30" rx="15"/><rect x="268" y="326" width="108" height="30" rx="15"/></g>
+      <path d="M0 552H400" stroke="#fbbf24" stroke-width="4"/>`),
+    [['地震來時', 6, 8.6, '#fde047'],
+     ['保命三步驟', 14, 12.5, '#ffffff'],
+     ['趴下．掩護．穩住', 28.5, 6.4, '#fde047'],
+     ['1', 57.5, 4, '#ffffff', { left: 17 }], ['2', 57.5, 4, '#ffffff', { left: 47 }], ['3', 57.5, 4, '#ffffff', { left: 77 }],
+     ['趴下', 65, 6.2, '#111827', { left: 13 }], ['掩護', 65, 6.2, '#111827', { left: 43 }], ['穩住', 65, 6.2, '#111827', { left: 73 }],
+     ['就地把頭壓低，等搖晃停止再疏散', 86, 4.6, '#fecaca'],
+     ['1991 災害報平安專線', 92, 4.2, '#fbbf24']]],
+  '社區關懷據點': [['p', 2, 2, 5, '#f0fdfa'],
+    art(`<defs>${grad('g', '#0f766e', '#14b8a6')}</defs>
+      <rect width="400" height="574" fill="#f0fdfa"/>
+      <path d="M0 0H400V210Q200 268 0 210Z" fill="url(#g)"/>
+      <circle cx="58" cy="300" r="32" fill="#99f6e4"/><circle cx="342" cy="340" r="24" fill="#fde047"/>
+      <rect x="30" y="330" width="340" height="92" rx="14" fill="#ffffff" stroke="#5eead4" stroke-width="3"/>
+      <rect x="30" y="438" width="340" height="92" rx="14" fill="#ffffff" stroke="#5eead4" stroke-width="3"/>`),
+    [['社區關懷據點', 3, 9.5, '#ffffff'],
+     ['免費共餐．健康促進．多元課程', 18, 5.2, '#ccfbf1'],
+     ['每週一至週五 09:00 – 16:00', 52, 5.2, '#0f766e'],
+     ['共餐｜週二、週四 11:30', 60, 5, '#115e59', { left: 10 }],
+     ['課程｜週三手作・週五律動', 66.5, 5, '#115e59', { left: 10 }],
+     ['對象｜65 歲以上長者與弱勢家戶', 79, 5, '#115e59', { left: 10 }],
+     ['地點｜○○里活動中心 2F', 85.5, 5, '#115e59', { left: 10 }],
+     ['洽詢｜02-1234-5678 里長辦公室', 93, 4.4, '#0f766e']]],
+  '家長日': [['p', 2, 2, 5, '#eff6ff'],
+    art(`<defs>${grad('g', '#2563eb', '#3b82f6')}</defs>
+      <rect width="400" height="574" fill="#eff6ff"/>
+      <rect width="400" height="172" fill="url(#g)"/>
+      <circle cx="330" cy="60" r="86" fill="#93c5fd" opacity=".45"/>
+      <rect x="34" y="244" width="332" height="228" rx="18" fill="#ffffff" stroke="#bfdbfe" stroke-width="3"/>
+      <rect x="34" y="244" width="332" height="60" rx="18" fill="#f59e0b"/>
+      <path d="M34 500H366" stroke="#bfdbfe" stroke-width="3"/>`),
+    [['班親會・家長日', 3, 9, '#ffffff'],
+     ['親師攜手　陪伴成長', 14, 5.4, '#dbeafe'],
+     ['09:00 – 11:30　3/14（六）', 45, 5, '#7c2d12'],
+     ['地點｜本校視聽教室', 58.5, 5, '#1e3a8a', { left: 12 }],
+     ['流程｜班級經營說明・Q&A・個別晤談', 67.5, 4.6, '#334155', { left: 12 }],
+     ['提醒｜請於 3/10 前回覆出席意願', 76, 4.6, '#334155', { left: 12 }],
+     ['歡迎家長撥空參加', 87, 5.8, '#2563eb']]],
+  '獎助學金申請': [['p', 2, 2, 5, '#1e3a8a'],
+    art(`<defs>${grad('g', '#1e3a8a', '#0f172a')}</defs>${BG}
+      <circle cx="200" cy="150" r="120" fill="#fbbf24" opacity=".18"/>
+      <path d="M200 96l58 20-58 20-58-20z" fill="#fbbf24"/>
+      <path d="M172 120v28h56v-28" fill="none" stroke="#fbbf24" stroke-width="6"/>
+      <rect x="34" y="266" width="332" height="176" rx="16" fill="#ffffff"/>
+      <rect x="34" y="440" width="332" height="88" rx="16" fill="#fbbf24"/>`),
+    [['獎助學金申請', 3, 8.8, '#ffffff'],
+     ['SCHOLARSHIP 2026', 15, 4, '#fbbf24'],
+     ['申請資格｜低收入戶、身心障礙及清寒學生', 49.5, 4, '#1e3a8a', { left: 11 }],
+     ['名額｜20 名　金額｜每名 10,000 元', 54.5, 4, '#1e3a8a', { left: 11 }],
+     ['截止｜3/31（二）17:00 前送學務處', 59.5, 4, '#b91c1c', { left: 11 }],
+     ['應備文件｜申請書、成績單、證明文件', 64.5, 4, '#1e3a8a', { left: 11 }],
+     ['洽詢｜學務處 分機 302', 69.5, 4, '#1e3a8a', { left: 11 }],
+     ['安心就學　勇敢追夢', 78.5, 7, '#7c2d12']]],
+  '年菜預購': [['p', 2, 2, 5, '#7f1d1d'],
+    art(`<defs>${grad('g', '#7f1d1d', '#450a0a', 1)}</defs>${BG}
+      <rect x="18" y="18" width="364" height="538" fill="none" stroke="#fbbf24" stroke-width="3"/>
+      <rect x="28" y="28" width="344" height="518" fill="none" stroke="#fbbf24"/>
+      <circle cx="200" cy="252" r="112" fill="#dc2626"/>
+      <circle cx="200" cy="252" r="98" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="8 8"/>
+      <path d="M62 425H338" stroke="#fbbf24" stroke-width="2"/>`),
+    [['年菜預購', 5, 10.5, '#fde047'],
+     ['2026 新春・外帶年菜', 15, 4.6, '#fbbf24'],
+     ['十二道功夫菜', 33, 7, '#ffffff'],
+     ['六人份　$3,880', 43, 6.2, '#fde047'],
+     ['預購至 2/10　限量 100 組', 53.5, 5.4, '#ffffff'],
+     ['除夕前一日冷凍宅配到府', 69, 5, '#fecaca'],
+     ['訂購專線｜02-1234-5678', 78, 5, '#ffffff'],
+     ['LINE 官方帳號可線上訂購', 86.5, 4.4, '#fbbf24']]],
+  '會員集點卡': [['p', 2, 2, 5, '#fdf4ff'],
+    art(`<defs>${dots('d', '#e879f9', 18, 3)}</defs>
+      <rect width="400" height="574" fill="#fdf4ff"/>
+      <circle cx="352" cy="70" r="110" fill="url(#d)" opacity=".5"/>
+      <rect width="400" height="150" fill="#c026d3"/>
+      <rect x="36" y="208" width="328" height="230" rx="20" fill="#ffffff" stroke="#e879f9" stroke-width="4"/>
+      <g fill="#f0abfc"><circle cx="76" cy="275" r="22"/><circle cx="138" cy="275" r="22"/><circle cx="200" cy="275" r="22"/><circle cx="262" cy="275" r="22"/><circle cx="324" cy="275" r="22"/>
+        <circle cx="76" cy="355" r="22"/><circle cx="138" cy="355" r="22"/><circle cx="200" cy="355" r="22"/><circle cx="262" cy="355" r="22"/><circle cx="324" cy="355" r="22"/></g>
+      <rect x="36" y="478" width="328" height="70" rx="16" fill="#7e22ce"/>`),
+    [['會員集點卡', 4, 10, '#ffffff'],
+     ['消費滿 100 元　集 1 點', 15, 5.2, '#f5d0fe'],
+     ['集滿 10 點　現折 100 元', 39.5, 6, '#7e22ce'],
+     ['不限金額累計・點數有效期限一年', 79.5, 4.2, '#4c1d95'],
+     ['加入會員　立即開卡', 86, 5.4, '#ffffff']]],
+  '門診時間表': [['p', 2, 2, 5, '#f8fafc'],
+    art(`<rect width="400" height="574" fill="#f8fafc"/>
+      <rect width="400" height="126" fill="#0369a1"/>
+      <rect x="24" y="150" width="352" height="300" rx="12" fill="#ffffff" stroke="#bae6fd" stroke-width="3"/>
+      <rect x="24" y="150" width="352" height="52" fill="#e0f2fe"/>
+      <g stroke="#cbd5e1" stroke-width="2"><path d="M130 150V450M214 150V450M298 150V450"/></g>
+      <g stroke="#e2e8f0" stroke-width="2"><path d="M24 202H376M24 254H376M24 306H376M24 358H376M24 410H376"/></g>
+      <path d="M24 450H376" stroke="#bae6fd" stroke-width="3"/>`),
+    [['門診時間表', 5, 9.5, '#ffffff'],
+     ['上午診 09:00–12:00　下午診 14:00–17:00　夜診 18:00–21:00', 18, 3.1, '#bae6fd'],
+     ['星期', 28.5, 4.2, '#0369a1', { left: 15 }], ['上午', 28.5, 4.2, '#0369a1', { left: 38.9 }],
+     ['下午', 28.5, 4.2, '#0369a1', { left: 59.9 }], ['夜診', 28.5, 4.2, '#0369a1', { left: 80 }],
+     ['週一', 38, 4.2, '#0f172a', { left: 15 }], ['王', 38, 4.2, '#0f172a', { left: 41 }], ['李', 38, 4.2, '#0f172a', { left: 62 }], ['—', 38, 4.2, '#94a3b8', { left: 83 }],
+     ['週二', 47.5, 4.2, '#0f172a', { left: 15 }], ['李', 47.5, 4.2, '#0f172a', { left: 41 }], ['王', 47.5, 4.2, '#0f172a', { left: 62 }], ['王', 47.5, 4.2, '#0f172a', { left: 83 }],
+     ['週三', 57, 4.2, '#0f172a', { left: 15 }], ['—', 57, 4.2, '#94a3b8', { left: 41 }], ['張', 57, 4.2, '#0f172a', { left: 62 }], ['張', 57, 4.2, '#0f172a', { left: 83 }],
+     ['週四', 66.5, 4.2, '#0f172a', { left: 15 }], ['王', 66.5, 4.2, '#0f172a', { left: 41 }], ['李', 66.5, 4.2, '#0f172a', { left: 62 }], ['—', 66.5, 4.2, '#94a3b8', { left: 83 }],
+     ['週五、週六上午門診　週日及國定假日休診', 83, 4.2, '#0369a1'],
+     ['掛號請提前 30 分鐘　洽 02-1234-5678', 90.5, 4, '#475569']]],
+  '房屋出租': [['p', 2, 2, 5, '#fef3c7'],
+    art(`<defs>${grad('g', '#fef3c7', '#fef9c3')}</defs>
+      <rect width="400" height="574" fill="url(#g)"/>
+      <rect width="400" height="120" fill="#d97706"/>
+      <rect x="30" y="160" width="340" height="200" rx="16" fill="#ffffff" stroke="#f59e0b" stroke-width="4" stroke-dasharray="12 8"/>
+      <rect x="30" y="390" width="340" height="150" rx="16" fill="#ffffff" stroke="#fcd34d" stroke-width="3"/>
+      <g fill="#d97706"><circle cx="58" cy="422" r="7"/><circle cx="58" cy="460" r="7"/><circle cx="58" cy="498" r="7"/></g>`),
+    [['房屋出租', 3.5, 10.5, '#ffffff'],
+     ['拖放房屋照片至此', 43, 4.8, '#a16207', { left: 29 }],
+     ['近捷運　3 房 2 廳　可開伙', 69, 5.4, '#7c2d12', { left: 13 }],
+     ['格局｜3 房 2 廳 2 衛・28 坪', 76.5, 4.6, '#1c1917', { left: 13 }],
+     ['租金｜25,000 元／月（含管理費）', 84, 4.6, '#1c1917', { left: 13 }],
+     ['洽詢｜0912-345-678 王先生', 91, 4.4, '#b45309', { left: 13 }]]],
+  '政令宣導橫幅': [['l', 4, 1, 5, '#0f766e'],
+    art(`<defs>${grad('g', '#0f766e', '#0ea5e9')}</defs>${BG}
+      <path d="M0 0H200L150 200H0Z" fill="#fbbf24"/><path d="M1120 0H920L970 200H1120Z" fill="#fbbf24"/>
+      <path d="M232 22H888M232 178H888" stroke="#fde047" stroke-width="4"/>`, 1120, 200),
+    [['喝酒不開車・開車不喝酒', 21, 5.6, '#ffffff']]],
 };
-const TPL_CATS = [['all', '全部'], ['shop', '商號'], ['school', '學校'], ['med', '醫院'], ['corp', '企業'], ['event', '活動'], ['banner', '橫幅']];
+const TPL_CATS = [['all', '全部'], ['gov', '公部門'], ['shop', '商號'], ['school', '學校'], ['med', '醫院'], ['corp', '企業'], ['event', '活動'], ['life', '生活'], ['banner', '橫幅']];
 const TPL_CAT = {
   對話框特賣: 'shop', 孟菲斯出清: 'shop', 藍點白框: 'shop', 黑黃新品: 'shop', 圓標特賣: 'shop', 夜市美食: 'shop',
   咖啡午茶: 'shop', 手搖飲品: 'shop', 開業大吉: 'shop', 中秋禮盒: 'shop', 母親節優惠: 'shop', 聖誕派對: 'shop',
@@ -1389,6 +1582,12 @@ const TPL_CAT = {
   徵人啟事: 'corp', 徵才大字: 'corp', 緊急公告: 'corp', 尾牙春酒: 'corp', 員工旅遊: 'corp', 教育訓練: 'corp', 工安環保: 'corp', 連假公休: 'corp',
   活動公告: 'event', 質感展覽: 'event', 霓虹派對: 'event', 文創市集: 'event', 講座課程: 'event', 節慶賀歲: 'event', 協尋啟事: 'event',
   紅布條: 'banner', 慶典橫幅: 'banner', 特賣橫幅: 'banner', 畢業橫幅: 'banner', 動線指引: 'banner',
+  防詐騙宣導: 'gov', 垃圾分類回收: 'gov', 招標公告: 'gov', 停水通知: 'gov', 地震保命三步驟: 'gov', 社區關懷據點: 'gov',
+  家長日: 'school', 獎助學金申請: 'school',
+  年菜預購: 'shop', 會員集點卡: 'shop',
+  門診時間表: 'med',
+  房屋出租: 'life',
+  政令宣導橫幅: 'banner',
 };
 let curTplCat = 'all';
 function paintVisibleThumbs() {

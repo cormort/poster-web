@@ -52,6 +52,7 @@ button,select,input{font:inherit;color:inherit}
 #panel #del{color:#c92a2a}
 .align{display:flex;gap:3px;margin:6px 0}
 #panel .align button{flex:1;min-width:0;padding:5px 2px;margin:0;font-size:11px;white-space:nowrap}
+#panel .align button.on{background:var(--ac2);border-color:var(--ac2);color:#fff}
 /* 情境顯示面板：依未選取／文字／形狀／照片自動隱藏無關欄位 */
 #panel[data-kind=none] .need-sel,#panel:not([data-kind=none]) .empty-tip{display:none}
 #panel[data-kind=text] [data-only]:not([data-only~=text]),
@@ -118,6 +119,7 @@ body.dragover #wrap{outline:3px dashed var(--ac2);outline-offset:4px}
 .el{position:absolute;cursor:move;user-select:none;touch-action:none;-webkit-user-drag:none}
 .el[data-hidden]{display:none!important}
 .el.msel{outline:1.5px dashed #1c7ed6;outline-offset:1px}
+.el.msel-key{outline:2px solid var(--ac)!important;outline-offset:1px}
 .el.drop-target{outline:3px dashed var(--ac)!important;outline-offset:2px}
 .el.text{white-space:pre;line-height:1.2;isolation:isolate}
 /* 特效框：全用 em，跟著字級縮放；--fc 是框色 */
@@ -295,14 +297,16 @@ details.sub summary{cursor:pointer;font-size:12px;color:var(--mut);user-select:n
       <option value="first">第一個物件（固定不動）</option>
       <option value="poster">整張海報</option>
     </select></label>
-    <div class="align" title="對齊（單選對齊海報；多選依對齊基準）">
-      <button data-al="l" title="靠左對齊">⇤左</button>
-      <button data-al="cx" title="水平置中">⬌中</button>
-      <button data-al="r" title="靠右對齊">⇥右</button>
-      <button data-al="t" title="靠上對齊">⤒上</button>
-      <button data-al="cy" title="垂直置中">⬍中</button>
-      <button data-al="b" title="靠下對齊">⤓下</button>
-      <button data-al="c" title="水平＋垂直正中">⊕正中</button>
+    <div class="align" title="水平對齊（單選對齊海報；多選依對齊基準）">
+      <button data-al="l" title="靠左對齊">⇤ 靠左</button>
+      <button data-al="cx" title="水平置中">⬌ 水平中</button>
+      <button data-al="r" title="靠右對齊">⇥ 靠右</button>
+      <button data-al="c" title="水平＋垂直正中">⊕ 正中</button>
+    </div>
+    <div class="align" title="垂直對齊（單選對齊海報；多選依對齊基準）">
+      <button data-al="t" title="靠上對齊">⤒ 靠上</button>
+      <button data-al="cy" title="垂直置中">⬍ 垂直中</button>
+      <button data-al="b" title="靠下對齊">⤓ 靠下</button>
     </div>
     <div id="samerow" class="align" hidden title="以第一個選取物件為基準統一尺寸">
       <button data-same="w" title="等比縮放成相同寬度">⇿ 同寬</button>
@@ -625,7 +629,7 @@ function data(bundleAssets = false) {
   const c = poster.cloneNode(true);
   for (const t of c.querySelectorAll('.text')) if (t.childElementCount) t.textContent = t.textContent;
   for (const el of c.children) {
-    el.classList.remove('msel');
+    el.classList.remove('msel', 'msel-key');
     if (el.tagName === 'IMG' && !artOf(el)) {
       const src = el.getAttribute('src') || '';
       const id = registerAsset(src) || el.dataset.aid;
@@ -811,6 +815,11 @@ function renderLayers() {
   }
 }
 
+function syncKeyMark() {
+  const key = sels.size > 1 && $('alref').value === 'first' ? [...sels][0] : null;
+  for (const x of poster.children) x.classList.toggle('msel-key', x === key);
+}
+$('alref').onchange = syncKeyMark;
 function select(el, opts = {}) {
   const prev = sel;
   if (opts.set) {
@@ -827,6 +836,7 @@ function select(el, opts = {}) {
   }
   if (!sel || sels.size !== 1) clearPendingOp();
   for (const x of poster.children) x.classList.toggle('msel', sels.size > 1 && sels.has(x));
+  syncKeyMark();
   $('selcnt').textContent = sels.size > 1 ? `(已選 ${sels.size} 個)` : '';
   $('alrefrow').hidden = $('samerow').hidden = sels.size < 2;
   $('distrow').hidden = sels.size < 3;
@@ -1723,12 +1733,16 @@ stage.addEventListener('pointerdown', e => {
     addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
     return;
   }
-  if (e.button !== 0 || e.target.closest('.el, #selbox, #zoombar')) return;
+  if (e.button !== 0 || e.target.closest('#selbox, #zoombar')) return;
+  const hitEl = e.target.closest('.el');
+  if (hitEl && hitEl.style.objectFit !== 'cover' && !hitEl.dataset.locked) return;
+  if (hitEl) e.preventDefault();
   const P = poster.getBoundingClientRect(), x0 = e.clientX, y0 = e.clientY, mq = $('marquee');
   let moved = false;
   const mv = ev => {
     if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) > 4) moved = true;
     if (!moved) return;
+    ev.preventDefault();
     const l = Math.min(x0, ev.clientX) - P.left, t = Math.min(y0, ev.clientY) - P.top;
     const w = Math.abs(ev.clientX - x0), h = Math.abs(ev.clientY - y0);
     mq.style.cssText = `display:block;left:${l}px;top:${t}px;width:${w}px;height:${h}px`;
@@ -1736,7 +1750,7 @@ stage.addEventListener('pointerdown', e => {
   const up = ev => {
     mq.style.display = 'none';
     removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
-    if (!moved) { select(null); return; }
+    if (!moved) { if (!hitEl) select(null); return; }
     const l = Math.min(x0, ev.clientX), r = Math.max(x0, ev.clientX), t = Math.min(y0, ev.clientY), b = Math.max(y0, ev.clientY);
     const hit = [...poster.children].filter(el => {
       if (el.dataset.hidden || el.dataset.locked || el.style.objectFit === 'cover') return false;
@@ -1811,7 +1825,7 @@ poster.addEventListener('pointerdown', e => {
   const orig = dragEls.map(x => [x, parseFloat(x.style.left) || 0, parseFloat(x.style.top) || 0]);
   const tx = [0, r.width / 2, r.width], ty = [0, r.height / 2, r.height];
   for (const o of poster.children) {
-    if (sels.has(o) || o.dataset.hidden) continue;
+    if (sels.has(o) || o.dataset.hidden || o.style.objectFit === 'cover') continue;
     const ob = o.getBoundingClientRect();
     tx.push(ob.left - r.left, ob.left - r.left + ob.width / 2, ob.right - r.left);
     ty.push(ob.top - r.top, ob.top - r.top + ob.height / 2, ob.bottom - r.top);
@@ -1828,9 +1842,9 @@ poster.addEventListener('pointerdown', e => {
         br = Math.max(br, b.right - r.left); bb = Math.max(bb, b.bottom - r.top);
       }
       const cx = (bl + br) / 2, cy = (bt + bb) / 2;
-      let bestDx = 0, snapX = null, minDx = 5;
+      let bestDx = 0, snapX = null, minDx = 4;
       for (const v of [bl, cx, br]) for (const t of tx) { const d = t - v; if (Math.abs(d) < minDx) { minDx = Math.abs(d); bestDx = d; snapX = t; } }
-      let bestDy = 0, snapY = null, minDy = 5;
+      let bestDy = 0, snapY = null, minDy = 4;
       for (const v of [bt, cy, bb]) for (const t of ty) { const d = t - v; if (Math.abs(d) < minDy) { minDy = Math.abs(d); bestDy = d; snapY = t; } }
       if (snapX !== null) for (const [x] of orig) x.style.left = (parseFloat(x.style.left) || 0) + bestDx / r.width * 100 + '%';
       if (snapY !== null) for (const [x] of orig) x.style.top = (parseFloat(x.style.top) || 0) + bestDy / r.height * 100 + '%';
@@ -2560,7 +2574,7 @@ for (const b of document.querySelectorAll('[data-al]')) b.onclick = () => {
     }
   }
   for (const e of sels) {
-    if (e.dataset.locked) continue;
+    if (e.dataset.locked || e.style.objectFit === 'cover') continue;
     const R = e.getBoundingClientRect();
     const dx = m === 'l' ? ref.left - R.left : m === 'r' ? ref.right - R.right : (m === 'cx' || m === 'c') ? (ref.left + ref.width / 2) - (R.left + R.width / 2) : 0;
     const dy = m === 't' ? ref.top - R.top : m === 'b' ? ref.bottom - R.bottom : (m === 'cy' || m === 'c') ? (ref.top + ref.height / 2) - (R.top + R.height / 2) : 0;
@@ -2613,7 +2627,7 @@ for (const b of document.querySelectorAll('[data-dist]')) b.onclick = () => {
 function dup() {
   if (!sel) return;
   const c = sel.cloneNode(true);
-  c.classList.remove('msel');
+  c.classList.remove('msel', 'msel-key');
   delete c.dataset.locked;
   c.style.left = (parseFloat(sel.style.left) || 0) + 3 + '%';
   c.style.top = (parseFloat(sel.style.top) || 0) + 3 + '%';
@@ -2851,7 +2865,7 @@ $('go').onclick = () => {
     sheet.style.cssText = `width:${L.pw}mm;height:${L.ph - 0.3}mm;padding:${L.m}mm`;
     win.className = 'win';
     p.removeAttribute('id');
-    p.querySelectorAll('.msel').forEach(e => e.classList.remove('msel'));
+    p.querySelectorAll('.msel,.msel-key').forEach(e => e.classList.remove('msel', 'msel-key'));
     // 複本只排成一張紙的寬度，再用 transform 放大位移：若直接排成成品原寸，
     // 位置超出紙寬的物件會讓 Chrome 判定內容溢出，把整份列印縮小（實測最多縮到 67%）
     p.style.cssText += `;inset:auto;left:0;top:0;width:${L.cw}mm;height:${L.cw * L.H / L.W}mm;transform-origin:0 0;`

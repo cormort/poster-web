@@ -118,6 +118,7 @@ body.dragover #wrap{outline:3px dashed var(--ac2);outline-offset:4px}
 .el{position:absolute;cursor:move;user-select:none;touch-action:none;-webkit-user-drag:none}
 .el[data-hidden]{display:none!important}
 .el.msel{outline:1.5px dashed #1c7ed6;outline-offset:1px}
+.el.drop-target{outline:3px dashed var(--ac)!important;outline-offset:2px}
 .el.text{white-space:pre;line-height:1.2;isolation:isolate}
 /* 特效框：全用 em，跟著字級縮放；--fc 是框色 */
 /* --fg 是框的填色（可以是漸層），--fc 是單色（給線框與對話框尾巴用） */
@@ -279,27 +280,37 @@ details.sub summary{cursor:pointer;font-size:12px;color:var(--mut);user-select:n
 </div>
 
 <div id="main">
-<div id="stage"><div id="wrap"><div id="poster" class="poster"></div><div id="empty"><span>從上方選「範本」快速開始<br>或點「＋文字」「＋圖片」「形狀」<br>也可直接拖放或 Ctrl/⌘+V 貼上圖片</span></div><div id="grid"></div><div id="guideX"></div><div id="guideY"></div><div id="marquee"></div><div id="selbox"><i data-h="rot" title="旋轉（Shift 每 15°）"></i><i data-h="nw"></i><i data-h="n"></i><i data-h="ne"></i><i data-h="e"></i><i data-h="se"></i><i data-h="s"></i><i data-h="sw"></i><i data-h="w"></i></div></div><div id="zoombar"><button id="zout" type="button" title="縮小">−</button><button id="zreset" type="button" title="重設縮放與位置">100%</button><button id="zin" type="button" title="放大">＋</button><button id="tnums" type="button" title="顯示分頁格號">格號</button></div></div>
+<div id="stage"><div id="wrap"><div id="poster" class="poster"></div><div id="empty"><span>從上方選「範本」快速開始<br>或點「＋文字」「＋圖片」「形狀」<br>也可直接拖放或 Ctrl/⌘+V 貼上圖片</span></div><div id="grid"></div><div id="guideX"></div><div id="guideY"></div><div id="marquee"></div><div id="selbox"><i data-h="rot" title="旋轉（Shift 每 15°）"></i><i data-h="nw"></i><i data-h="n"></i><i data-h="ne"></i><i data-h="e"></i><i data-h="se"></i><i data-h="s"></i><i data-h="sw"></i><i data-h="w"></i></div></div><div id="zoombar"><button id="zout" type="button" title="縮小">−</button><button id="zreset" type="button" title="重設縮放與位置">100%</button><button id="zin" type="button" title="放大">＋</button><button id="tnums" type="button" title="顯示分頁格號">格號</button><button id="snapbtn" type="button" class="on" title="拖曳時自動吸附其他物件與海報中線（按住 Alt 可暫時停用）">吸附</button></div></div>
 <div id="panel" data-kind="none">
   <div id="warn" role="status" aria-live="polite"></div>
   <div class="empty-tip">點選畫布上的物件即可編輯樣式與變形；未選取時可直接調整海報底色與版面。</div>
   <section class="need-sel">
-  <h2>選取的物件</h2>
+  <h2>選取的物件 <span id="selcnt"></span></h2>
   <fieldset id="props" disabled>
     <label>大小 <input id="size" type="range" min="1" max="100" step="0.5"><output></output></label>
     <label>旋轉 <input id="rot" type="range" min="-180" max="180" step="1" data-u="°"><output></output></label>
     <label>不透明度 <input id="op" type="range" min="10" max="100" step="5" data-u="%"><output></output></label>
-    <div class="align" title="對齊（單選對齊海報；多選彼此對齊）">
+    <label id="alrefrow" hidden>對齊基準 <select id="alref">
+      <option value="sel">彼此對齊（選取範圍）</option>
+      <option value="first">第一個物件（固定不動）</option>
+      <option value="poster">整張海報</option>
+    </select></label>
+    <div class="align" title="對齊（單選對齊海報；多選依對齊基準）">
       <button data-al="l" title="靠左對齊">⇤左</button>
       <button data-al="cx" title="水平置中">⬌中</button>
       <button data-al="r" title="靠右對齊">⇥右</button>
       <button data-al="t" title="靠上對齊">⤒上</button>
       <button data-al="cy" title="垂直置中">⬍中</button>
       <button data-al="b" title="靠下對齊">⤓下</button>
+      <button data-al="c" title="水平＋垂直正中">⊕正中</button>
     </div>
-    <div id="distrow" class="align" hidden title="均分選取的物件">
-      <button data-dist="h" title="水平均分">⫼ 水平均分</button>
-      <button data-dist="v" title="垂直均分">⫶ 垂直均分</button>
+    <div id="samerow" class="align" hidden title="以第一個選取物件為基準統一尺寸">
+      <button data-same="w" title="等比縮放成相同寬度">⇿ 同寬</button>
+      <button data-same="h" title="等比縮放成相同高度">⇳ 同高</button>
+    </div>
+    <div id="distrow" class="align" hidden title="等距分布選取的物件">
+      <button data-dist="h" title="水平等距">⫼ 水平等距</button>
+      <button data-dist="v" title="垂直等距">⫶ 垂直等距</button>
     </div>
     <label data-only="text">字型 <select id="font">
       <option value='system-ui,"PingFang TC","Microsoft JhengHei",sans-serif'>黑體
@@ -359,6 +370,7 @@ details.sub summary{cursor:pointer;font-size:12px;color:var(--mut);user-select:n
       <button id="fltreset" type="button">重設濾鏡</button>
     </details>
     <label data-only="shape">形狀運算 <span><button id="union" title="兩個形狀合成一個">聯集</button><button id="inter" title="只留下重疊的部分">交集</button><button id="sub" title="從第一個形狀挖掉第二個">減去</button></span></label>
+    <button id="shapeImg" type="button" data-only="shape" title="把圖片裁進這個形狀裡">🖼 填入圖片…</button>
     <button id="fill" data-only="photo">鋪滿版面</button><button id="dup" title="複製物件（Ctrl/⌘+D）">複製</button><button id="up1" title="上移一層">上移</button><button id="dn1" title="下移一層">下移</button><button id="front">置頂</button><button id="back">置底</button><button id="del">刪除</button>
     <small>快捷鍵：方向鍵微移（Shift 加速）、Ctrl/⌘+D 複製、Delete 刪除。</small>
   </fieldset>
@@ -390,10 +402,14 @@ details.sub summary{cursor:pointer;font-size:12px;color:var(--mut);user-select:n
   <div class="stops" data-show="image">
     <img id="imgpre" width="28" height="28" style="object-fit:cover;border-radius:5px;border:1px solid var(--bd)" hidden alt="預覽">
     <button id="pickImg" type="button">選擇圖片…</button>
-    <select id="fimgm" aria-label="圖片顯示方式"><option value="cover">填滿<option value="tile">重複平鋪</select>
+    <select id="fimgm" aria-label="圖片顯示方式"><option value="cover">填滿<option value="contain">完整<option value="tile">重複平鋪</select>
     <button id="clearImg" type="button" title="移除圖片改回純色">清除</button>
     <input id="fimgpick" type="file" accept="image/*" hidden>
   </div>
+  <label data-show="image">圖片縮放 <input id="fimgs" type="range" min="50" max="300" step="5" value="100" data-u="%"><output></output></label>
+  <label data-show="image">水平位置 <input id="fimgx" type="range" min="-100" max="100" step="2" value="0" data-u="%"><output></output></label>
+  <label data-show="image">垂直位置 <input id="fimgy" type="range" min="-100" max="100" step="2" value="0" data-u="%"><output></output></label>
+  <div class="stops" data-show="image"><button id="resetImgTf" type="button">重設圖片位置</button></div>
   <div class="stops">
     <span data-show="solid linear radial two three">顏色1 <input id="c1" type="color" value="#e03131"></span>
     <span data-show="three">中間 <input id="c3" type="color" value="#ffd43b"></span>
@@ -435,6 +451,7 @@ details.sub summary{cursor:pointer;font-size:12px;color:var(--mut);user-select:n
   <input id="bgfill" type="hidden" value="">
   <input id="bgimg" type="hidden" value="">
   <input id="bgimgm" type="hidden" value="cover">
+  <input id="bgimgt" type="hidden" value="">
   </section>
 </div>
 </div>
@@ -442,14 +459,28 @@ details.sub summary{cursor:pointer;font-size:12px;color:var(--mut);user-select:n
 
 <script>
 const $ = id => document.getElementById(id);
-const poster = $('poster'), KEYS = ['orient', 'cols', 'rows', 'margin', 'bg', 'paper', 'overlap', 'bgfill', 'bgimg', 'bgimgm', 'cpw', 'cph'];
+const poster = $('poster'), KEYS = ['orient', 'cols', 'rows', 'margin', 'bg', 'paper', 'overlap', 'bgfill', 'bgimg', 'bgimgm', 'bgimgt', 'cpw', 'cph'];
 const IMG_URI = /^data:image\/(png|jpe?g|gif|webp|avif|svg\+xml)[;,]/i;
 function safeImg(u) {
   return typeof u === 'string' && IMG_URI.test(u)
     ? u.replace(/["'()\\\r\n]/g, c => '%' + c.charCodeAt(0).toString(16).padStart(2, '0')) : '';
 }
 const imgUrlCss = u => `url("${safeImg(u)}")`;
-const imgBgCss = (u, m) => m === 'tile' ? `${imgUrlCss(u)} 0 0/33.33% auto repeat` : `${imgUrlCss(u)} center/cover no-repeat`;
+const parseImgTf = s => {
+  const [sc, x, y] = String(s || '').split('|').map(Number);
+  return [
+    isFinite(sc) && sc > 0 ? Math.min(300, Math.max(50, sc)) : 100,
+    isFinite(x) ? Math.min(100, Math.max(-100, x)) : 0,
+    isFinite(y) ? Math.min(100, Math.max(-100, y)) : 0,
+  ];
+};
+const encImgTf = (s, x, y) => s === 100 && x === 0 && y === 0 ? '' : `${s}|${x}|${y}`;
+function imgBgCss(u, m, t) {
+  const [s, ox, oy] = parseImgTf(t);
+  if (m === 'tile') return `${imgUrlCss(u)} ${ox}% ${oy}%/${(33.33 * s / 100).toFixed(2)}% auto repeat`;
+  const sz = s === 100 ? (m === 'contain' ? 'contain' : 'cover') : `${s}%`;
+  return `${imgUrlCss(u)} ${50 + ox / 2}% ${50 + oy / 2}%/${sz} no-repeat`;
+}
 
 // 圖片資源池＋IndexedDB：把大型圖片本體與復原快照／localStorage 分離，並支援 2400px 高畫質
 const assets = new Map();
@@ -560,7 +591,7 @@ function layoutRender() {
   const bi = safeImg($('bgimg').value), bf = parseFill($('bgfill').value);
   if (!bi) $('bgimg').value = '';
   if (!bf) $('bgfill').value = '';
-  poster.style.background = bi ? `${imgBgCss(bi, $('bgimgm').value)} ${$('bg').value}` : bf && bf.t !== 'solid' ? fillCss(bf) : $('bg').value;
+  poster.style.background = bi ? `${imgBgCss(bi, $('bgimgm').value, $('bgimgt').value)} ${$('bg').value}` : bf && bf.t !== 'solid' ? fillCss(bf) : $('bg').value;
   if ($('ptarget').value === 'bg') loadFillUI();
   let g = '';
   for (let c = 1; c < L.cols; c++) g += `<i style="left:${c * L.sx / L.W * 100}%;top:0;bottom:0;width:3px;background:linear-gradient(to right,#000 1px,#fff 1px)"></i>`;
@@ -619,6 +650,7 @@ function load(d) {
   $('bgfill').value = '';   // 舊專案檔沒有這一欄，不能沿用上一份的漸層底色
   $('bgimg').value = '';
   $('bgimgm').value = 'cover';
+  $('bgimgt').value = '';
   for (const k of KEYS) if (d.v?.[k] != null) $(k).value = d.v[k];
   if (d.v?.bgimgid) { const u = resolveAsset(d.v.bgimgid); if (u) $('bgimg').value = u; }
   poster.innerHTML = '';
@@ -631,7 +663,7 @@ function load(d) {
     el.className = img ? 'el' : 'el text';
     el.style.cssText = s.style.cssText;
     for (const k of [...el.style]) if (/url\(|image(-set)?\(|src\(|cross-fade\(|element\(/i.test(el.style.getPropertyValue(k))) el.style.removeProperty(k);
-    for (const k of ['color', 'font', 'frame', 'fc', 'shape', 'edge', 'art', 'body', 'vb', 'fill', 'ff', 'fimg', 'fimgm', 'ffimg', 'ffimgm', 'fimgId', 'ffimgId', 'aid', 'warp', 'wa', 'hidden', 'locked', 'scol', 'sw', 'tshad', 'flt', 'label', ...Object.keys(TF)]) if (s.dataset[k]) el.dataset[k] = s.dataset[k];
+    for (const k of ['color', 'font', 'frame', 'fc', 'shape', 'edge', 'art', 'body', 'vb', 'fill', 'ff', 'fimg', 'fimgm', 'fimgt', 'ffimg', 'ffimgm', 'ffimgt', 'fimgId', 'ffimgId', 'aid', 'warp', 'wa', 'hidden', 'locked', 'scol', 'sw', 'tshad', 'flt', 'label', ...Object.keys(TF)]) if (s.dataset[k]) el.dataset[k] = s.dataset[k];
     if (el.dataset.vb) {
       const p = el.dataset.vb.split(' ').map(Number);
       if (p.length !== 2 || !p.every(n => isFinite(n) && n > 0)) { delete el.dataset.vb; delete el.dataset.body; }
@@ -639,10 +671,10 @@ function load(d) {
     if (el.dataset.fimgId && !el.dataset.fimg) { const u = resolveAsset(el.dataset.fimgId); if (u) el.dataset.fimg = u; }
     if (el.dataset.ffimgId && !el.dataset.ffimg) { const u = resolveAsset(el.dataset.ffimgId); if (u) el.dataset.ffimg = u; }
     delete el.dataset.fimgId; delete el.dataset.ffimgId;
-    for (const k of ['fimg', 'ffimg']) if (el.dataset[k] && !safeImg(el.dataset[k])) { delete el.dataset[k]; delete el.dataset[k + 'm']; }
+    for (const k of ['fimg', 'ffimg']) if (el.dataset[k] && !safeImg(el.dataset[k])) { delete el.dataset[k]; delete el.dataset[k + 'm']; delete el.dataset[k + 't']; }
     poster.append(el);
     if (!img) {
-      if (el.dataset.ffimg) el.style.setProperty('--fg', imgBgCss(el.dataset.ffimg, el.dataset.ffimgm));
+      if (el.dataset.ffimg) el.style.setProperty('--fg', imgBgCss(el.dataset.ffimg, el.dataset.ffimgm, el.dataset.ffimgt));
       paintText(el);   // 彎曲字與漸層字的 span 不存，從 data-* 重畫
     } else {
       if (artOf(el)) refreshArt(el);
@@ -795,6 +827,8 @@ function select(el, opts = {}) {
   }
   if (!sel || sels.size !== 1) clearPendingOp();
   for (const x of poster.children) x.classList.toggle('msel', sels.size > 1 && sels.has(x));
+  $('selcnt').textContent = sels.size > 1 ? `(已選 ${sels.size} 個)` : '';
+  $('alrefrow').hidden = $('samerow').hidden = sels.size < 2;
   $('distrow').hidden = sels.size < 3;
   const changed = prev !== sel;
   $('props').disabled = $('tfs').disabled = !sel;
@@ -1666,11 +1700,12 @@ $('file').onchange = e => {
 };
 
 const stage = $('stage');
-let spaceDown = false;
+let spaceDown = false, snapOn = true;
 $('zout').onclick = () => { zoom = clamp(zoom / 1.25, .25, 4); layoutRender(); };
 $('zin').onclick = () => { zoom = clamp(zoom * 1.25, .25, 4); layoutRender(); };
 $('zreset').onclick = () => { zoom = 1; panX = panY = 0; layoutRender(); };
 $('tnums').onclick = () => { showTileNums = !showTileNums; $('tnums').classList.toggle('on', showTileNums); layoutRender(); };
+$('snapbtn').onclick = () => { snapOn = !snapOn; $('snapbtn').classList.toggle('on', snapOn); };
 stage.addEventListener('wheel', e => {
   if (e.ctrlKey || e.metaKey || e.target === stage || e.target.closest('#wrap')) {
     e.preventDefault();
@@ -1712,15 +1747,40 @@ stage.addEventListener('pointerdown', e => {
   };
   addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
 });
+let dropShape = null;
+const setDropShape = el => {
+  if (dropShape === el) return;
+  dropShape?.classList.remove('drop-target');
+  dropShape = el;
+  dropShape?.classList.add('drop-target');
+};
 stage.addEventListener('dragover', e => {
-  if ([...(e.dataTransfer?.types || [])].includes('Files')) { e.preventDefault(); document.body.classList.add('dragover'); }
+  if ([...(e.dataTransfer?.types || [])].includes('Files')) {
+    e.preventDefault();
+    document.body.classList.add('dragover');
+    const hit = document.elementFromPoint(e.clientX, e.clientY)?.closest('.el');
+    setDropShape(hit && hit.tagName === 'IMG' && artOf(hit) ? hit : null);
+  }
 });
-stage.addEventListener('dragleave', e => { if (!stage.contains(e.relatedTarget)) document.body.classList.remove('dragover'); });
+stage.addEventListener('dragleave', e => {
+  if (!stage.contains(e.relatedTarget)) { document.body.classList.remove('dragover'); setDropShape(null); }
+});
 stage.addEventListener('drop', e => {
   document.body.classList.remove('dragover');
+  const targetShape = dropShape;
+  setDropShape(null);
   const files = [...(e.dataTransfer?.files || [])].filter(f => f.type.startsWith('image/'));
   if (!files.length) return;
   e.preventDefault();
+  if (targetShape && targetShape.isConnected) {
+    readImgUrl(files[0], u => {
+      select(targetShape);
+      $('ptarget').value = 'text';
+      applyImg(u, 'cover', '');
+      setUI({ t: 'image', u, m: 'cover', s: 100, x: 0, y: 0 });
+    });
+    return;
+  }
   const P = poster.getBoundingClientRect(), inside = e.clientX >= P.left && e.clientX <= P.right && e.clientY >= P.top && e.clientY <= P.bottom;
   files.forEach((f, i) => addImageFile(f, inside && i === 0 ? { x: e.clientX, y: e.clientY } : null));
 });
@@ -1760,21 +1820,25 @@ poster.addEventListener('pointerdown', e => {
   const move = ev => {
     const dpx = (ev.clientX - x0) / r.width * 100, dpy = (ev.clientY - y0) / r.height * 100;
     for (const [x, l0, t0] of orig) { x.style.left = l0 + dpx + '%'; x.style.top = t0 + dpy + '%'; }
-    let bl = Infinity, bt = Infinity, br = -Infinity, bb = -Infinity;
-    for (const x of dragEls) {
-      const b = x.getBoundingClientRect();
-      bl = Math.min(bl, b.left - r.left); bt = Math.min(bt, b.top - r.top);
-      br = Math.max(br, b.right - r.left); bb = Math.max(bb, b.bottom - r.top);
+    if (snapOn && !ev.altKey) {
+      let bl = Infinity, bt = Infinity, br = -Infinity, bb = -Infinity;
+      for (const x of dragEls) {
+        const b = x.getBoundingClientRect();
+        bl = Math.min(bl, b.left - r.left); bt = Math.min(bt, b.top - r.top);
+        br = Math.max(br, b.right - r.left); bb = Math.max(bb, b.bottom - r.top);
+      }
+      const cx = (bl + br) / 2, cy = (bt + bb) / 2;
+      let bestDx = 0, snapX = null, minDx = 5;
+      for (const v of [bl, cx, br]) for (const t of tx) { const d = t - v; if (Math.abs(d) < minDx) { minDx = Math.abs(d); bestDx = d; snapX = t; } }
+      let bestDy = 0, snapY = null, minDy = 5;
+      for (const v of [bt, cy, bb]) for (const t of ty) { const d = t - v; if (Math.abs(d) < minDy) { minDy = Math.abs(d); bestDy = d; snapY = t; } }
+      if (snapX !== null) for (const [x] of orig) x.style.left = (parseFloat(x.style.left) || 0) + bestDx / r.width * 100 + '%';
+      if (snapY !== null) for (const [x] of orig) x.style.top = (parseFloat(x.style.top) || 0) + bestDy / r.height * 100 + '%';
+      if (snapX !== null) { gx.style.left = snapX + 'px'; gx.style.display = 'block'; } else gx.style.display = 'none';
+      if (snapY !== null) { gy.style.top = snapY + 'px'; gy.style.display = 'block'; } else gy.style.display = 'none';
+    } else {
+      gx.style.display = gy.style.display = 'none';
     }
-    const cx = (bl + br) / 2, cy = (bt + bb) / 2;
-    let bestDx = 0, snapX = null, minDx = 5;
-    for (const v of [bl, cx, br]) for (const t of tx) { const d = t - v; if (Math.abs(d) < minDx) { minDx = Math.abs(d); bestDx = d; snapX = t; } }
-    let bestDy = 0, snapY = null, minDy = 5;
-    for (const v of [bt, cy, bb]) for (const t of ty) { const d = t - v; if (Math.abs(d) < minDy) { minDy = Math.abs(d); bestDy = d; snapY = t; } }
-    if (snapX !== null) for (const [x] of orig) x.style.left = (parseFloat(x.style.left) || 0) + bestDx / r.width * 100 + '%';
-    if (snapY !== null) for (const [x] of orig) x.style.top = (parseFloat(x.style.top) || 0) + bestDy / r.height * 100 + '%';
-    if (snapX !== null) { gx.style.left = snapX + 'px'; gx.style.display = 'block'; } else gx.style.display = 'none';
-    if (snapY !== null) { gy.style.top = snapY + 'px'; gy.style.display = 'block'; } else gy.style.display = 'none';
     mark();
   };
   const up = () => {
@@ -1917,12 +1981,21 @@ const artSrc = ([w, h, f], c, g, im) => {
   // 漸層／圖片：把形狀畫成白色遮罩，再用漸層或圖片透過遮罩露出來；
   // 這樣線條（高度為 0 的路徑）和合併後的形狀也能正確填色
   const iu = im && safeImg(im.u);
-  const body = iu
-    ? `<defs>${im.m === 'tile'
-        ? `<pattern id="sp" width="${(w / 3).toFixed(1)}" height="${(h / 3).toFixed(1)}" patternUnits="userSpaceOnUse"><image href="${escXml(iu)}" width="${(w / 3).toFixed(1)}" height="${(h / 3).toFixed(1)}" preserveAspectRatio="xMidYMid slice"/></pattern>`
-        : ''}<mask id="sm" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}">${f('#fff')}</mask></defs>${im.m === 'tile'
-        ? `<rect width="${w}" height="${h}" fill="url(#sp)" mask="url(#sm)"/>`
-        : `<image href="${escXml(iu)}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" mask="url(#sm)"/>`}`
+  let imgBody = '';
+  if (iu) {
+    const [s, ox, oy] = parseImgTf(im.t), sc = s / 100;
+    if (im.m === 'tile') {
+      const tw = Math.max(8, w / 3 * sc), th = Math.max(8, h / 3 * sc);
+      const px = ox / 100 * tw, py = oy / 100 * th;
+      imgBody = `<defs><pattern id="sp" x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${tw.toFixed(1)}" height="${th.toFixed(1)}" patternUnits="userSpaceOnUse"><image href="${escXml(iu)}" width="${tw.toFixed(1)}" height="${th.toFixed(1)}" preserveAspectRatio="xMidYMid slice"/></pattern><mask id="sm" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}">${f('#fff')}</mask></defs><rect width="${w}" height="${h}" fill="url(#sp)" mask="url(#sm)"/>`;
+    } else {
+      const iw = w * sc, ih = h * sc;
+      const ix = (w - iw) / 2 + ox / 100 * (w / 2), iy = (h - ih) / 2 + oy / 100 * (h / 2);
+      const par = im.m === 'contain' ? 'xMidYMid meet' : 'xMidYMid slice';
+      imgBody = `<defs><mask id="sm" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}">${f('#fff')}</mask></defs><image href="${escXml(iu)}" x="${ix.toFixed(1)}" y="${iy.toFixed(1)}" width="${iw.toFixed(1)}" height="${ih.toFixed(1)}" preserveAspectRatio="${par}" mask="url(#sm)"/>`;
+    }
+  }
+  const body = iu ? imgBody
     : g && g.t !== 'solid'
       ? `<defs>${svgGrad(g, w, h)}<mask id="sm" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}">${f('#fff')}</mask></defs><rect width="${w}" height="${h}" fill="url(#sg)" mask="url(#sm)"/>`
       : f(c);
@@ -1930,7 +2003,7 @@ const artSrc = ([w, h, f], c, g, im) => {
 };
 const refreshArt = el => {
   const u = safeImg(el.dataset.fimg);
-  el.src = artSrc(artOf(el), el.dataset.color || '#e03131', parseFill(el.dataset.fill), u ? { u, m: el.dataset.fimgm } : null);
+  el.src = artSrc(artOf(el), el.dataset.color || '#e03131', parseFill(el.dataset.fill), u ? { u, m: el.dataset.fimgm, t: el.dataset.fimgt } : null);
 };
 const setColor = (el, v) => setFill(el, solid(v));
 for (const [title, keys] of SHAPE_GROUPS) {
@@ -2001,7 +2074,7 @@ function combine(a, b, op) {
   im.style.cssText = `left:${x0 / P.width * 100}%;top:${y0 / P.height * 100}%;width:${w / P.width * 100}%`;
   if (a.style.opacity) im.style.opacity = a.style.opacity;
   if (a.dataset.fill) im.dataset.fill = a.dataset.fill;
-  if (a.dataset.fimg) { im.dataset.fimg = a.dataset.fimg; if (a.dataset.fimgm) im.dataset.fimgm = a.dataset.fimgm; }
+  if (a.dataset.fimg) { im.dataset.fimg = a.dataset.fimg; if (a.dataset.fimgm) im.dataset.fimgm = a.dataset.fimgm; if (a.dataset.fimgt) im.dataset.fimgt = a.dataset.fimgt; }
   im.dataset.color = a.dataset.color || '#e03131';
   refreshArt(im);
   a.replaceWith(im);
@@ -2092,17 +2165,17 @@ function svgGrad(g, w, h) {
 function setFill(el, f) {
   if (el.tagName === 'IMG' && !artOf(el)) { $('warn').textContent = '照片不能換顏色，只有文字與「形狀」可以'; return; }
   el.dataset.color = f.c1;
-  delete el.dataset.fimg; delete el.dataset.fimgm;
+  delete el.dataset.fimg; delete el.dataset.fimgm; delete el.dataset.fimgt;
   if (f.t === 'solid') delete el.dataset.fill; else el.dataset.fill = encFill(f);
   if (el.tagName === 'IMG') refreshArt(el); else { el.style.color = f.c1; paintText(el); }
 }
 function applyFill(f) {
   const t = $('ptarget').value;
-  if (t === 'bg') { $('bg').value = f.c1; $('bgfill').value = f.t === 'solid' ? '' : encFill(f); $('bgimg').value = ''; render(); return; }
+  if (t === 'bg') { $('bg').value = f.c1; $('bgfill').value = f.t === 'solid' ? '' : encFill(f); $('bgimg').value = $('bgimgt').value = ''; render(); return; }
   if (!sel) { $('warn').textContent = '請先點選海報上的物件，再調顏色'; return; }
   if (t === 'frame') {
     if (!sel.classList.contains('text')) { $('warn').textContent = '文字框顏色只用在文字物件'; return; }
-    delete sel.dataset.ffimg; delete sel.dataset.ffimgm;
+    delete sel.dataset.ffimg; delete sel.dataset.ffimgm; delete sel.dataset.ffimgt;
     sel.style.setProperty('--fc', sel.dataset.fc = f.c1);
     if (f.t === 'solid') { delete sel.dataset.ff; sel.style.removeProperty('--fg'); }
     else { sel.dataset.ff = encFill(f); sel.style.setProperty('--fg', fillCss(f)); }
@@ -2112,40 +2185,46 @@ function applyFill(f) {
 }
 function curImg() {
   const t = $('ptarget').value;
-  if (t === 'bg') return { u: safeImg($('bgimg').value), m: $('bgimgm').value || 'cover' };
+  if (t === 'bg') return { u: safeImg($('bgimg').value), m: $('bgimgm').value || 'cover', t: $('bgimgt').value || '' };
   if (!sel) return null;
-  if (t === 'frame') return { u: safeImg(sel.dataset.ffimg), m: sel.dataset.ffimgm || 'cover' };
-  return { u: safeImg(sel.dataset.fimg), m: sel.dataset.fimgm || 'cover' };
+  if (t === 'frame') return { u: safeImg(sel.dataset.ffimg), m: sel.dataset.ffimgm || 'cover', t: sel.dataset.ffimgt || '' };
+  return { u: safeImg(sel.dataset.fimg), m: sel.dataset.fimgm || 'cover', t: sel.dataset.fimgt || '' };
 }
-function syncImgUI(u, m) {
-  $('fimgm').value = m === 'tile' ? 'tile' : 'cover';
+function syncImgUI(u, m, tf = '') {
+  $('fimgm').value = m === 'tile' || m === 'contain' ? m : 'cover';
+  const [s, ox, oy] = parseImgTf(tf);
+  $('fimgs').value = s; $('fimgx').value = ox; $('fimgy').value = oy;
+  syncVals();
   $('imgpre').hidden = !u;
   if (u) $('imgpre').src = u;
 }
-function applyImg(u, m = $('fimgm').value) {
+function applyImg(u, m = $('fimgm').value, tf = encImgTf(+$('fimgs').value, +$('fimgx').value, +$('fimgy').value)) {
   const su = safeImg(u);
   if (!su) return;
-  const t = $('ptarget').value, mode = m === 'tile' ? 'tile' : 'cover';
-  if (t === 'bg') { $('bgimg').value = su; $('bgimgm').value = mode; $('bgfill').value = ''; render(); syncImgUI(su, mode); return; }
+  const t = $('ptarget').value, mode = m === 'tile' || m === 'contain' ? m : 'cover';
+  const [s, ox, oy] = parseImgTf(tf), cleanTf = encImgTf(s, ox, oy);
+  if (t === 'bg') { $('bgimg').value = su; $('bgimgm').value = mode; $('bgimgt').value = cleanTf; $('bgfill').value = ''; render(); syncImgUI(su, mode, cleanTf); return; }
   if (!sel) { $('warn').textContent = '請先點選海報上的物件，再設定圖片填色'; return; }
   if (t === 'frame') {
     if (!sel.classList.contains('text')) { $('warn').textContent = '文字框只用在文字物件'; return; }
     delete sel.dataset.ff;
     sel.dataset.ffimg = su; sel.dataset.ffimgm = mode;
-    sel.style.setProperty('--fg', imgBgCss(su, mode));
+    if (cleanTf) sel.dataset.ffimgt = cleanTf; else delete sel.dataset.ffimgt;
+    sel.style.setProperty('--fg', imgBgCss(su, mode, cleanTf));
     if (!sel.dataset.frame) { sel.dataset.frame = 'box'; $('frame').value = 'box'; }
   } else {
     if (sel.tagName === 'IMG' && !artOf(sel)) { $('warn').textContent = '照片本身已經是圖片，請選「圖片形狀」裁成不同形狀'; return; }
     delete sel.dataset.fill;
     sel.dataset.fimg = su; sel.dataset.fimgm = mode;
+    if (cleanTf) sel.dataset.fimgt = cleanTf; else delete sel.dataset.fimgt;
     if (sel.tagName === 'IMG') refreshArt(sel); else paintText(sel);
   }
-  syncImgUI(su, mode);
+  syncImgUI(su, mode, cleanTf);
   save();
 }
 function curFill() {
   const t = $('ptarget').value, im = curImg();
-  if (im?.u) return { t: 'image', u: im.u, m: im.m };
+  if (im?.u) return { t: 'image', u: im.u, m: im.m, tf: im.t };
   if (t === 'bg') return parseFill($('bgfill').value) || solid($('bg').value);
   if (!sel) return null;
   if (t === 'frame') return parseFill(sel.dataset.ff) || solid(sel.dataset.fc || '#ffd43b');
@@ -2163,8 +2242,8 @@ function showType(t) {
 }
 function setUI(f) {
   $('ftype').value = f.t;
-  if (f.t === 'image') { syncImgUI(f.u, f.m); showType('image'); return; }
-  syncImgUI('', 'cover');
+  if (f.t === 'image') { syncImgUI(f.u, f.m, f.tf); showType('image'); return; }
+  syncImgUI('', 'cover', '');
   $('fang').value = f.a; $('fmid').value = f.m;
   // 純色時不動顏色2／中間色，切換成漸層才有上次的搭配可用
   for (const k of f.t === 'solid' ? ['c1'] : ['c1', 'c2', 'c3']) if (HEX6.test(f[k])) $(k).value = f[k];
@@ -2178,19 +2257,35 @@ for (const k of ['ftype', 'fang', 'fmid', 'c1', 'c2', 'c3']) $(k).addEventListen
   showType(t);
   if (t === 'image') {
     const im = curImg();
-    syncImgUI(im?.u || '', im?.m || $('fimgm').value);
-    if (im?.u) applyImg(im.u, im.m);
+    syncImgUI(im?.u || '', im?.m || $('fimgm').value, im?.t || '');
+    if (im?.u) applyImg(im.u, im.m, im.t);
     else $('warn').textContent = '請點「選擇圖片…」挑一張圖';
     return;
   }
   applyFill(readFill());
 });
 $('pickImg').onclick = () => $('fimgpick').click();
+$('shapeImg').onclick = () => {
+  if (!sel || !artOf(sel)) return;
+  $('ptarget').value = 'text';
+  $('ftype').value = 'image';
+  showType('image');
+  $('fimgpick').click();
+};
 $('fimgpick').onchange = e => {
   const f = e.target.files[0]; e.target.value = '';
   readImgUrl(f, u => applyImg(u, $('fimgm').value));
 };
 $('fimgm').onchange = () => { const im = curImg(); if (im?.u) applyImg(im.u, $('fimgm').value); };
+for (const k of ['fimgs', 'fimgx', 'fimgy']) $(k).addEventListener('input', () => {
+  const im = curImg();
+  if (im?.u) applyImg(im.u, $('fimgm').value);
+});
+$('resetImgTf').onclick = () => {
+  $('fimgs').value = 100; $('fimgx').value = $('fimgy').value = 0; syncVals();
+  const im = curImg();
+  if (im?.u) applyImg(im.u, $('fimgm').value, '');
+};
 $('clearImg').onclick = () => {
   const t = $('ptarget').value, fallback = t === 'bg' ? $('bg').value : t === 'frame' ? (sel?.dataset.fc || '#ffd43b') : (sel?.dataset.color || '#000000');
   setUI(solid(fallback));
@@ -2289,8 +2384,9 @@ function paintText(el) {
     const k = span('ink', s);
     k.style.backgroundImage = css;
     if (img) {
-      k.style.backgroundSize = im ? '33.33% auto' : 'cover';
-      k.style.backgroundPosition = im ? '0 0' : 'center';
+      const [sc, ox, oy] = parseImgTf(el.dataset.fimgt), md = el.dataset.fimgm;
+      k.style.backgroundSize = im ? `${(33.33 * sc / 100).toFixed(2)}% auto` : sc === 100 ? (md === 'contain' ? 'contain' : 'cover') : `${sc}%`;
+      k.style.backgroundPosition = im ? `${ox}% ${oy}%` : `${50 + ox / 2}% ${50 + oy / 2}%`;
       k.style.backgroundRepeat = im ? 'repeat' : 'no-repeat';
     }
     el.append(k);
@@ -2452,21 +2548,44 @@ document.documentElement.style.setProperty('--burst', `polygon(${[...Array(32)].
 })})`);
 for (const b of document.querySelectorAll('[data-al]')) b.onclick = () => {
   if (!sels.size) return;
-  const m = b.dataset.al, P = poster.getBoundingClientRect();
+  const m = b.dataset.al, P = poster.getBoundingClientRect(), mode = $('alref').value;
   let ref = P;
-  if (sels.size > 1) {
-    let l = Infinity, t = Infinity, r = -Infinity, bt = -Infinity;
-    for (const e of sels) { const R = e.getBoundingClientRect(); l = Math.min(l, R.left); t = Math.min(t, R.top); r = Math.max(r, R.right); bt = Math.max(bt, R.bottom); }
-    ref = { left: l, top: t, right: r, bottom: bt, width: r - l, height: bt - t };
+  if (sels.size > 1 && mode !== 'poster') {
+    if (mode === 'first') {
+      ref = [...sels][0].getBoundingClientRect();
+    } else {
+      let l = Infinity, t = Infinity, r = -Infinity, bt = -Infinity;
+      for (const e of sels) { const R = e.getBoundingClientRect(); l = Math.min(l, R.left); t = Math.min(t, R.top); r = Math.max(r, R.right); bt = Math.max(bt, R.bottom); }
+      ref = { left: l, top: t, right: r, bottom: bt, width: r - l, height: bt - t };
+    }
   }
   for (const e of sels) {
     if (e.dataset.locked) continue;
     const R = e.getBoundingClientRect();
-    const dx = m === 'l' ? ref.left - R.left : m === 'r' ? ref.right - R.right : m === 'cx' ? (ref.left + ref.width / 2) - (R.left + R.width / 2) : 0;
-    const dy = m === 't' ? ref.top - R.top : m === 'b' ? ref.bottom - R.bottom : m === 'cy' ? (ref.top + ref.height / 2) - (R.top + R.height / 2) : 0;
+    const dx = m === 'l' ? ref.left - R.left : m === 'r' ? ref.right - R.right : (m === 'cx' || m === 'c') ? (ref.left + ref.width / 2) - (R.left + R.width / 2) : 0;
+    const dy = m === 't' ? ref.top - R.top : m === 'b' ? ref.bottom - R.bottom : (m === 'cy' || m === 'c') ? (ref.top + ref.height / 2) - (R.top + R.height / 2) : 0;
     if (dx) e.style.left = (parseFloat(e.style.left) || 0) + dx / P.width * 100 + '%';
     if (dy) e.style.top = (parseFloat(e.style.top) || 0) + dy / P.height * 100 + '%';
   }
+  save();
+};
+for (const b of document.querySelectorAll('[data-same]')) b.onclick = () => {
+  if (sels.size < 2) return;
+  const same = b.dataset.same, arr = [...sels], KR = arr[0].getBoundingClientRect();
+  for (let i = 1; i < arr.length; i++) {
+    const e = arr[i];
+    if (e.dataset.locked) continue;
+    const R = e.getBoundingClientRect();
+    const k = same === 'w' ? KR.width / Math.max(R.width, 1) : KR.height / Math.max(R.height, 1);
+    if (e.tagName === 'IMG') {
+      e.style.width = clamp((parseFloat(e.style.width) || 20) * k, 1, 400) + '%';
+      e.style.height = e.style.objectFit = '';
+    } else {
+      e.style.fontSize = clamp((parseFloat(e.style.fontSize) || 8) * k, .5, 400) + 'cqw';
+      paintText(e);
+    }
+  }
+  select(sel, { set: arr });
   save();
 };
 for (const b of document.querySelectorAll('[data-dist]')) b.onclick = () => {
@@ -2474,15 +2593,21 @@ for (const b of document.querySelectorAll('[data-dist]')) b.onclick = () => {
   const horiz = b.dataset.dist === 'h', P = poster.getBoundingClientRect();
   const items = [...sels].filter(e => !e.dataset.locked).map(e => {
     const R = e.getBoundingClientRect();
-    return { e, c: horiz ? R.left + R.width / 2 : R.top + R.height / 2 };
-  }).sort((a, z) => a.c - z.c);
+    return { e, s: horiz ? R.left : R.top, len: horiz ? R.width : R.height, end: horiz ? R.right : R.bottom };
+  }).sort((a, z) => a.s - z.s);
   if (items.length < 3) return;
-  const first = items[0].c, step = (items[items.length - 1].c - first) / (items.length - 1);
-  items.forEach(({ e, c }, i) => {
-    const d = first + i * step - c;
-    if (horiz) e.style.left = (parseFloat(e.style.left) || 0) + d / P.width * 100 + '%';
-    else e.style.top = (parseFloat(e.style.top) || 0) + d / P.height * 100 + '%';
-  });
+  const totalSpan = items[items.length - 1].end - items[0].s;
+  const sumLen = items.reduce((a, x) => a + x.len, 0);
+  const gap = (totalSpan - sumLen) / (items.length - 1);
+  let cursor = items[0].s;
+  for (const it of items) {
+    const d = cursor - it.s;
+    if (d) {
+      if (horiz) it.e.style.left = (parseFloat(it.e.style.left) || 0) + d / P.width * 100 + '%';
+      else it.e.style.top = (parseFloat(it.e.style.top) || 0) + d / P.height * 100 + '%';
+    }
+    cursor += it.len + gap;
+  }
   save();
 };
 function dup() {

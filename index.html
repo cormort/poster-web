@@ -64,6 +64,9 @@ button,select,input{font:inherit;color:inherit}
 #shapes h3{font-size:11px;color:var(--mut);margin:8px 0 3px;letter-spacing:.5px}
 #shapes h3:first-child{margin-top:0}
 .pop.wide{width:420px}
+#tplcats{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+#tplcats button{padding:4px 9px;margin:0;font-size:12px;border-radius:999px;background:var(--soft);border:1px solid var(--bd)}
+#tplcats button.on{background:var(--ac2);color:#fff;border-color:var(--ac2)}
 #tpls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 #tpls button{margin:0;padding:5px;font-size:12px;line-height:1.3;background:none}
 #tpls button.wide{grid-column:1/-1}
@@ -220,6 +223,7 @@ details.sub summary{cursor:pointer;font-size:12px;color:var(--mut);user-select:n
   <button id="addImg">＋圖片</button>
   <input id="file" type="file" accept="image/*" multiple hidden>
   <details id="tplpop"><summary>範本</summary><div class="pop wide">
+    <div id="tplcats"></div>
     <div id="tpls"></div>
     <small>更多版型：到 <a href="https://cormort.github.io/ppt-layout-generator/" target="_blank" rel="noopener">圖片排版產生器</a> 做好後匯出 SVG，用「＋圖片」加入再按「鋪滿版面」。<br>
     手繪插圖：到 <a href="https://cormort.github.io/layer-paint/" target="_blank" rel="noopener">layer-paint</a> 畫好匯出 PNG，加入後勾「去白底」。</small>
@@ -1115,10 +1119,303 @@ const TPLS = {
       <path d="M0 0H180L110 200H0Z" fill="#dc2626"/><path d="M1120 0H940L1010 200H1120Z" fill="#dc2626"/>
       <path d="M190 16H930M190 184H930" stroke="#111827" stroke-width="6"/>`, 1120, 200),
     [['週年慶全面８折起　滿千送百', 21, 6.6, '#111827', { stroke: 1 }]]],
+  // ── 學校（開學招生到畢業） ──
+  '招生簡章': [['p', 2, 2, 5, '#eff6ff'],
+    art(`<defs>${grad('g', '#1d4ed8', '#3b82f6')}</defs>
+      <rect width="400" height="574" fill="#eff6ff"/><rect width="400" height="170" fill="url(#g)"/>
+      <circle cx="350" cy="40" r="70" fill="#fff" opacity=".12"/>
+      <rect x="28" y="200" width="344" height="250" rx="16" fill="#fff" stroke="#bfdbfe" stroke-width="3"/>
+      <rect x="28" y="472" width="344" height="68" rx="12" fill="#f59e0b"/>`),
+    [['115 學年度', 5, 6.2, '#fde047'], ['招生說明會', 13, 13, '#ffffff'],
+     ['小班教學・雙語環境・多元社團', 38, 4.8, '#1e3a8a'],
+     ['時間｜6/14（六）09:30 – 11:30', 50, 4.8, '#334155', { left: 12 }],
+     ['地點｜本校大禮堂・現場免費體驗', 58, 4.6, '#334155', { left: 12 }],
+     ['報名｜即日起至 6/10 止', 66, 4.8, '#1d4ed8', { left: 12 }],
+     ['歡迎家長與同學蒞臨參觀', 84.5, 5.8, '#ffffff']]],
+  '校慶園遊會': [['p', 2, 2, 5, '#fef3c7'],
+    art(`<rect width="400" height="574" fill="#fef3c7"/>
+      <path d="M0 0L40 48 80 0 120 48 160 0 200 48 240 0 280 48 320 0 360 48 400 0Z" fill="#ef4444" opacity=".85"/>
+      <circle cx="200" cy="240" r="145" fill="#fff" stroke="#f59e0b" stroke-width="8"/>
+      <rect x="36" y="410" width="328" height="120" rx="16" fill="#0284c7"/>`),
+    [['SCHOOL FAIR', 10, 4.5, '#b45309'],
+     ['校慶園遊會', 25, 13, '#dc2626', { rot: -4 }],
+     ['美食攤位 × 闖關集點 × 摸彩', 45, 5, '#1e293b'],
+     ['時間｜11/15（六）09:00–15:00', 74.5, 4.8, '#ffffff'],
+     ['地點｜操場與風雨球場・歡迎參加', 82.5, 4.6, '#fde047']]],
+  '考試倒數': [['p', 2, 2, 5, '#1e293b'],
+    art(`<rect width="400" height="574" fill="#1e293b"/>
+      <rect x="24" y="24" width="352" height="526" rx="16" fill="none" stroke="#38bdf8" stroke-width="4"/>
+      <rect x="52" y="180" width="296" height="210" rx="20" fill="#0f172a" stroke="#facc15" stroke-width="6"/>`),
+    [['距離大考倒數', 12, 10, '#38bdf8'],
+     ['100', 34, 34, '#facc15'],
+     ['天', 56, 9, '#ffffff'],
+     ['堅持到底・金榜題名', 75, 7.2, '#ffffff'],
+     ['每天進步一點點，就能看見更好的自己', 86, 3.8, '#94a3b8']]],
+  '校園宣導': [['p', 2, 2, 5, '#ecfeff'],
+    art(`<rect width="400" height="574" fill="#ecfeff"/>
+      <rect width="400" height="145" fill="#0891b2"/>
+      <rect x="32" y="180" width="336" height="96" rx="14" fill="#fff" stroke="#0891b2" stroke-width="3"/>
+      <rect x="32" y="296" width="336" height="96" rx="14" fill="#fff" stroke="#0891b2" stroke-width="3"/>
+      <rect x="32" y="412" width="336" height="96" rx="14" fill="#fff" stroke="#0891b2" stroke-width="3"/>`),
+    [['友善校園宣導', 7, 12.5, '#ffffff'],
+     ['1. 尊重彼此・拒絕霸凌', 35.5, 6.2, '#0e7490', { left: 12 }],
+     ['2. 遵守交通・放學結伴同行', 55.5, 6.2, '#0e7490', { left: 12 }],
+     ['3. 網路交友・不拍不傳隱私', 75.5, 6.2, '#0e7490', { left: 12 }],
+     ['學務處／輔導室　關心您', 91, 4.2, '#0891b2']]],
+  '畢業典禮': [['p', 2, 2, 5, '#1e1b4b'],
+    art(`<defs>${grad('g', '#312e81', '#0f172a', 1)}</defs>${BG}
+      <rect x="20" y="20" width="360" height="534" fill="none" stroke="#fbbf24" stroke-width="3"/>
+      <rect x="28" y="28" width="344" height="518" fill="none" stroke="#fbbf24"/>
+      <path d="M200 78l44 16-44 16-44-16z" fill="#fbbf24"/><path d="M180 98v18h40v-18" fill="none" stroke="#fbbf24" stroke-width="4"/>`),
+    [['GRADUATION CEREMONY', 24, 4, '#fde047'],
+     ['畢業典禮', 32, 16, '#fbbf24', { font: '"Noto Serif TC",serif' }],
+     ['青春不散場・鵬程萬里', 54, 6.5, '#ffffff', { font: '"Noto Serif TC",serif' }],
+     ['日期｜6月12日（五）09:00', 71, 5, '#cbd5e1'],
+     ['地點｜本校活動中心大禮堂', 78, 5, '#cbd5e1']]],
+  '畢業橫幅': [['l', 4, 1, 5, '#1e1b4b'],
+    art(`<defs>${grad('g', '#1e1b4b', '#312e81')}</defs>${BG}
+      <path d="M0 0H170L120 200H0Z" fill="#fbbf24"/><path d="M1120 0H950L1000 200H1120Z" fill="#fbbf24"/>
+      <path d="M190 22H930M190 178H930" stroke="#fbbf24" stroke-width="3"/>`, 1120, 200),
+    [['115 級畢業典禮　鵬程萬里・畢業快樂', 21, 6, '#ffffff', { font: '"Noto Serif TC",serif' }]]],
+  '寒暑假營隊': [['p', 2, 2, 5, '#f0fdf4'],
+    art(`<rect width="400" height="574" fill="#f0fdf4"/>
+      <circle cx="340" cy="80" r="110" fill="#86efac" opacity=".5"/><circle cx="60" cy="500" r="120" fill="#fde047" opacity=".5"/>
+      <rect x="30" y="210" width="340" height="230" rx="22" fill="#16a34a"/>`),
+    [['SUMMER CAMP', 7, 5, '#15803d'],
+     ['科學探索夏令營', 15, 11.5, '#14532d'],
+     ['動手做實驗 × 戶外生態觀察', 41, 5.4, '#ffffff'],
+     ['第一梯｜7/07 – 7/11', 53, 5.5, '#fef08a'],
+     ['第二梯｜7/21 – 7/25', 62, 5.5, '#fef08a'],
+     ['6/15 前報名享早鳥 85 折！', 81, 6, '#dc2626']]],
+  // ── 醫院／診所 ──
+  '休診公告': [['p', 2, 2, 5, '#f0f9ff'],
+    art(`<rect width="400" height="574" fill="#f0f9ff"/>
+      <rect width="400" height="130" fill="#0284c7"/>
+      <rect x="28" y="160" width="344" height="290" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="3"/>
+      <path d="M28 228H372M28 302H372M28 376H372" stroke="#bae6fd" stroke-width="2"/>`),
+    [['門診異動公告', 6, 12.5, '#ffffff'],
+     ['連假期間休診時間如下：', 31, 5.2, '#0369a1', { left: 11 }],
+     ['10/10（五）全日休診', 43, 5.8, '#dc2626', { left: 11 }],
+     ['10/11（六）早診正常・午晚休診', 56, 5.2, '#0f172a', { left: 11 }],
+     ['10/12（日）恢復正常看診', 69, 5.5, '#15803d', { left: 11 }],
+     ['造成不便敬請見諒・○○診所 敬啟', 86, 4.4, '#475569']]],
+  '疫苗接種': [['p', 2, 2, 5, '#ecfeff'],
+    art(`<rect width="400" height="574" fill="#ecfeff"/>
+      <rect width="400" height="165" fill="#0d9488"/>
+      <rect x="320" y="34" width="44" height="16" rx="4" fill="#fff"/><rect x="334" y="20" width="16" height="44" rx="4" fill="#fff"/>
+      <rect x="30" y="200" width="340" height="240" rx="16" fill="#fff" stroke="#5eead4" stroke-width="3"/>`),
+    [['公費流感疫苗', 6, 11.5, '#ffffff', { left: 8 }],
+     ['開始接種囉！', 17.5, 8.5, '#fef08a', { left: 8 }],
+     ['接種對象｜65歲以上長者、學童及高風險族群', 39, 4.2, '#0f172a', { left: 11 }],
+     ['接種時間｜週一至週六 門診時段', 49, 4.6, '#0f172a', { left: 11 }],
+     ['攜帶證件｜健保卡＋身分證／兒童手冊', 59, 4.5, '#0d9488', { left: 11 }],
+     ['隨到隨打・免預約（疫苗用罄為止）', 82, 5.2, '#dc2626']]],
+  '衛生防治': [['p', 2, 2, 5, '#f0fdf4'],
+    art(`<rect width="400" height="574" fill="#f0fdf4"/>
+      <rect width="400" height="140" fill="#16a34a"/>
+      <circle cx="80" cy="240" r="36" fill="#bbf7d0"/><circle cx="80" cy="340" r="36" fill="#bbf7d0"/><circle cx="80" cy="440" r="36" fill="#bbf7d0"/>`),
+    [['預防登革熱', 6, 13, '#ffffff'],
+     ['巡', 38.5, 8.5, '#15803d', { left: 16 }], ['巡視環境積水容器', 39.5, 5.8, '#1e293b', { left: 34 }],
+     ['倒', 56, 8.5, '#15803d', { left: 16 }], ['倒掉積水、容器倒置', 57, 5.8, '#1e293b', { left: 34 }],
+     ['清', 73.5, 8.5, '#15803d', { left: 16 }], ['清除廢棄瓶罐與輪胎', 74.5, 5.8, '#1e293b', { left: 34 }],
+     ['刷洗容器內壁・杜絕病媒蚊', 89, 5, '#15803d']]],
+  '免費健檢': [['p', 2, 2, 5, '#fffbeb'],
+    art(`<rect width="400" height="574" fill="#fffbeb"/>
+      <rect x="20" y="20" width="360" height="130" rx="16" fill="#d97706"/>
+      <rect x="20" y="172" width="360" height="380" rx="16" fill="#fff" stroke="#f59e0b" stroke-width="4"/>`),
+    [['社區免費健檢', 7, 12.5, '#ffffff'],
+     ['成人健檢 ＋ 四癌篩檢', 34, 8, '#b45309'],
+     ['日期｜每月第二週 星期六', 49, 6, '#111827'],
+     ['時間｜08:00 – 11:30', 58, 6, '#111827'],
+     ['請空腹 8 小時並攜帶健保卡', 70, 5.6, '#dc2626'],
+     ['地點｜里民活動中心（洽 02-1234-5678）', 84, 4.4, '#475569']]],
+  '捐血活動': [['p', 2, 2, 5, '#fef2f2'],
+    art(`<rect width="400" height="574" fill="#fef2f2"/>
+      <path d="M200 44C250 120 296 164 296 216A96 96 0 1 1 104 216C104 164 150 120 200 44Z" fill="#dc2626"/>
+      <rect x="30" y="348" width="340" height="186" rx="18" fill="#ffffff" stroke="#fecaca" stroke-width="4"/>`),
+    [['捐血一袋', 26, 9, '#ffffff'], ['救人一命', 38, 9, '#fef08a'],
+     ['捐血車駐點時間：', 63, 5.2, '#dc2626', { left: 12 }],
+     ['日期｜11/20（四）09:30–16:30', 71, 4.8, '#111827', { left: 12 }],
+     ['地點｜○○廣場大門口前', 79, 4.8, '#111827', { left: 12 }],
+     ['捐血即贈 7-11 商品卡＋精美紀念品', 87, 4.4, '#b91c1c', { left: 12 }]]],
+  '就醫須知': [['p', 2, 2, 5, '#f8fafc'],
+    art(`<rect width="400" height="574" fill="#f8fafc"/>
+      <rect x="24" y="24" width="352" height="526" rx="18" fill="#fff" stroke="#0ea5e9" stroke-width="6"/>
+      <rect x="24" y="24" width="352" height="110" rx="14" fill="#0ea5e9"/>`),
+    [['就醫・候診須知', 8, 10.5, '#ffffff'],
+     ['• 進入院區請全程配戴口罩', 32, 6, '#0f172a', { left: 12 }],
+     ['• 候診時請保持輕聲細語', 45, 6, '#0f172a', { left: 12 }],
+     ['• 請先至櫃檯插健保卡報到', 58, 6, '#0f172a', { left: 12 }],
+     ['• 如需協助請隨時告知護理人員', 71, 5.6, '#0f172a', { left: 12 }],
+     ['祝您早日康復・感謝您的配合', 86, 4.8, '#0284c7']]],
+  // ── 企業／公司行號 ──
+  '尾牙春酒': [['p', 2, 2, 5, '#18181b'],
+    art(`<defs>${grad('g', '#27272a', '#09090b', 1)}${dots('d', '#fbbf24', 24, 2)}</defs>${BG}
+      <circle cx="200" cy="240" r="170" fill="url(#d)" opacity=".25"/>
+      <rect x="20" y="20" width="360" height="534" fill="none" stroke="#f59e0b" stroke-width="3"/>
+      <path d="M50 310H350" stroke="#f59e0b" stroke-width="2"/>`),
+    [['YEAR-END PARTY', 8, 4.5, '#fde047'],
+     ['感恩尾牙晚會', 18, 13.5, '#fbbf24', { font: '"Noto Serif TC",serif' }],
+     ['感謝有你・再創高峰', 36, 6.5, '#ffffff'],
+     ['頭獎｜東京雙人來回機票＋現金大獎', 60, 4.8, '#fde047'],
+     ['時間｜1/16（五）18:00 入席', 73, 5, '#e4e4e7'],
+     ['地點｜○○大飯店 3F 宴會廳', 81, 5, '#e4e4e7']]],
+  '員工旅遊': [['p', 2, 2, 5, '#e0f2fe'],
+    art(`<rect width="400" height="574" fill="#e0f2fe"/>
+      <circle cx="330" cy="70" r="46" fill="#fde047"/>
+      <path d="M0 420Q120 350 240 400T400 370V574H0Z" fill="#22c55e"/>
+      <rect x="34" y="190" width="332" height="170" rx="18" fill="#ffffff" stroke="#0284c7" stroke-width="4"/>`),
+    [['COMPANY TRIP', 7, 4.6, '#0284c7'],
+     ['員工旅遊・家庭日', 14, 11, '#0c4a6e'],
+     ['宜蘭森林兩日慢活之旅', 38, 6.8, '#0284c7'],
+     ['日期｜5/16（六）– 5/17（日）', 49, 4.8, '#1e293b'],
+     ['集合｜07:30 公司大門口準時發車', 57, 4.6, '#1e293b'],
+     ['請於 4/30 前向福委會報名', 82, 5.8, '#ffffff']]],
+  '教育訓練': [['p', 2, 2, 5, '#f8fafc'],
+    art(`<rect width="400" height="574" fill="#f8fafc"/>
+      <rect width="16" height="574" fill="#2563eb"/>
+      <rect x="44" y="250" width="320" height="220" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>`),
+    [['INTERNAL TRAINING', 8, 4.2, '#2563eb', { left: 11 }],
+     ['員工教育訓練', 15, 12.5, '#0f172a', { left: 11 }],
+     ['AI 工具實戰與工作效率提升', 31, 6, '#334155', { left: 11 }],
+     ['講師｜資深顧問 張○○', 48, 5, '#1e293b', { left: 15 }],
+     ['時間｜週三 14:00 – 16:00', 57, 5, '#1e293b', { left: 15 }],
+     ['地點｜總部 5F 第一會議室', 66, 5, '#1e293b', { left: 15 }],
+     ['請同仁準時出席並完成線上簽到', 86, 4.6, '#2563eb', { left: 11 }]]],
+  '工安環保': [['p', 2, 2, 5, '#fefce8'],
+    art(`<rect width="400" height="574" fill="#fefce8"/>
+      <rect width="400" height="136" fill="#ea580c"/>
+      <rect x="24" y="164" width="352" height="384" rx="14" fill="#fff" stroke="#ea580c" stroke-width="4"/>`),
+    [['工安・節能宣導', 7, 11.5, '#ffffff'],
+     ['安全第一・預防重於治療', 33, 6.8, '#c2410c'],
+     ['✓ 隨手關閉不必要照明與空調', 46, 5, '#1e293b', { left: 11 }],
+     ['✓ 走道與消防栓前請勿堆放雜物', 56, 5, '#1e293b', { left: 11 }],
+     ['✓ 進入作業區請確實配戴防護具', 66, 5, '#1e293b', { left: 11 }],
+     ['例行消防演練｜每月最後週五 15:00', 81, 4.5, '#ea580c']]],
+  '動線指引': [['l', 2, 1, 5, '#1d4ed8'],
+    art(`<rect width="560" height="200" fill="#1d4ed8"/>
+      <path d="M370 68H456V32L534 100L456 168V132H370Z" fill="#fde047"/>`, 560, 200),
+    [['報到處 / 會議室', 28, 8.2, '#ffffff', { left: 7 }],
+     ['RECEPTION & MEETING ROOM', 58, 3.2, '#bfdbfe', { left: 7.5 }]]],
+  '連假公休': [['p', 2, 2, 5, '#fff7ed'],
+    art(`<rect width="400" height="574" fill="#fff7ed"/>
+      <rect x="28" y="28" width="344" height="518" rx="18" fill="#ffffff" stroke="#f97316" stroke-width="5"/>
+      <rect x="28" y="28" width="344" height="120" rx="14" fill="#f97316"/>`),
+    [['連假公休公告', 9, 11.5, '#ffffff'],
+     ['本公司休假期間：', 33, 5.5, '#9a3412'],
+     ['4/03（五）– 4/06（一）', 43, 7.5, '#ea580c'],
+     ['最後出貨日｜4/02 中午 12:00 前', 59, 4.8, '#1e293b'],
+     ['恢復上班日｜4/07（二）09:00', 68, 4.8, '#15803d'],
+     ['休假期間客服暫停・敬請見諒', 84, 4.5, '#64748b']]],
+  // ── 小商號／餐飲／零售（節慶與店面常駐） ──
+  '中秋禮盒': [['p', 2, 2, 5, '#1e293b'],
+    art(`<defs>${grad('g', '#0f172a', '#1e3a8a')}</defs>${BG}
+      <circle cx="200" cy="210" r="110" fill="#fde047"/>
+      <path d="M0 440Q140 390 260 440T400 420V574H0Z" fill="#0f172a" opacity=".7"/>`),
+    [['MID-AUTUMN GIFT', 6, 4.2, '#fde047'],
+     ['花好月圓・中秋禮盒', 14, 9.5, '#ffffff', { font: '"Noto Serif TC",serif' }],
+     ['預購開跑', 32, 12, '#7c2d12', { font: '"Noto Serif TC",serif' }],
+     ['9/20 前早鳥預購享 88 折', 64, 6.2, '#fde047'],
+     ['企業大宗訂購另有專屬優惠', 75, 4.8, '#cbd5e1'],
+     ['訂購專線｜02-1234-5678', 85, 5.2, '#ffffff']]],
+  '母親節優惠': [['p', 2, 2, 5, '#fdf2f8'],
+    art(`<rect width="400" height="574" fill="#fdf2f8"/>
+      <circle cx="50" cy="60" r="90" fill="#fbcfe8" opacity=".6"/><circle cx="350" cy="510" r="110" fill="#f9a8d4" opacity=".5"/>
+      <rect x="30" y="90" width="340" height="394" rx="22" fill="#ffffff" stroke="#ec4899" stroke-width="4"/>`),
+    [['HAPPY MOTHER’S DAY', 8, 4, '#db2777'],
+     ['母親節感恩優惠', 22, 11.5, '#be185d', { font: '"Noto Serif TC",serif' }],
+     ['全館禮盒・精選套餐', 38, 6.2, '#475569'],
+     ['全面 85 折', 50, 15, '#db2777'],
+     ['滿額再贈康乃馨花束一份', 70, 5, '#be185d'],
+     ['活動期間｜5/01 – 5/12', 88, 5.2, '#9d174d']]],
+  '聖誕派對': [['p', 2, 2, 5, '#14532d'],
+    art(`<defs>${dots('d', '#fff', 26, 2.2)}</defs><rect width="400" height="574" fill="#14532d"/>
+      <rect width="400" height="574" fill="url(#d)" opacity=".35"/>
+      <path d="M200 100L320 340H80Z" fill="#16a34a" stroke="#fde047" stroke-width="4"/>
+      <rect x="40" y="380" width="320" height="140" rx="16" fill="#dc2626"/>`),
+    [['MERRY CHRISTMAS', 7, 5, '#fde047'],
+     ['聖誕限定優惠', 42, 12.5, '#ffffff', { stroke: 1 }],
+     ['交換禮物專區 全面 8 折', 70, 6.5, '#fef08a'],
+     ['消費滿 500 送聖誕限定小點', 80, 4.8, '#ffffff']]],
+  '萬聖節活動': [['p', 2, 2, 5, '#1e1b4b'],
+    art(`<rect width="400" height="574" fill="#1e1b4b"/>
+      <circle cx="200" cy="230" r="140" fill="#f97316"/>
+      <path d="M0 440L400 390V574H0Z" fill="#7c3aed"/>`),
+    [['TRICK OR TREAT', 8, 5, '#fb923c'],
+     ['萬聖節派對', 30, 14, '#1e1b4b'],
+     ['變裝來店即享免費招待', 47, 5.5, '#ffffff'],
+     ['10/25 – 10/31 限定登場', 76, 6.5, '#fde047'],
+     ['歡迎拍照打卡分享！', 86, 5, '#e9d5ff']]],
+  '人氣菜單': [['p', 2, 2, 5, '#fffbeb'],
+    art(`<rect width="400" height="574" fill="#fffbeb"/>
+      <rect x="22" y="22" width="356" height="530" rx="14" fill="#ffffff" stroke="#b45309" stroke-width="4"/>
+      <rect x="22" y="22" width="356" height="96" rx="10" fill="#b45309"/>
+      <path d="M46 218H354M46 294H354M46 370H354M46 446H354" stroke="#fde68a" stroke-width="2" stroke-dasharray="6 6"/>`),
+    [['人氣推薦 MENU', 7.5, 11, '#ffffff'],
+     ['招牌紅燒牛肉麵', 29, 6, '#1f2937', { left: 12 }], ['$150', 29, 6.5, '#b45309', { left: 74 }],
+     ['古早味排骨飯', 42, 6, '#1f2937', { left: 12 }], ['$110', 42, 6.5, '#b45309', { left: 74 }],
+     ['酥脆黃金炸雞排', 55, 6, '#1f2937', { left: 12 }], ['$80', 55, 6.5, '#b45309', { left: 77 }],
+     ['冰鎮冬瓜檸檬茶', 68, 6, '#1f2937', { left: 12 }], ['$45', 68, 6.5, '#b45309', { left: 77 }],
+     ['內用加麵加飯免費・歡迎外帶', 84, 4.6, '#92400e']]],
+  '加LINE好禮': [['p', 2, 2, 5, '#f0fdf4'],
+    art(`<rect width="400" height="574" fill="#f0fdf4"/>
+      <rect width="400" height="145" fill="#16a34a"/>
+      <rect x="85" y="185" width="230" height="230" rx="18" fill="#ffffff" stroke="#16a34a" stroke-width="4" stroke-dasharray="10 8"/>`),
+    [['加入 LINE 好友', 6, 11.5, '#ffffff'],
+     ['集點換好禮・優惠不漏接', 18, 5, '#dcfce7'],
+     ['點上方「QR 碼」產生後放此框', 49, 4.2, '#6b7280'],
+     ['新好友現折 20 元', 77, 8.5, '#15803d'],
+     ['最新菜單・公休通知・線上預約', 88, 4.5, '#475569']]],
+  '店內須知': [['p', 2, 2, 5, '#fafaf9'],
+    art(`<rect width="400" height="574" fill="#fafaf9"/>
+      <rect x="28" y="28" width="344" height="518" rx="18" fill="#ffffff" stroke="#44403c" stroke-width="4"/>
+      <rect x="52" y="160" width="296" height="140" rx="14" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="2"/>`),
+    [['FREE Wi-Fi & NOTICE', 9, 4.4, '#78716c'],
+     ['店內須知', 15, 11, '#292524'],
+     ['Wi-Fi 名稱｜MyShop_Free', 33, 5.4, '#292524'],
+     ['Wi-Fi 密碼｜0912345678', 42, 5.8, '#d97706'],
+     ['• 禁帶外食與寵物（導盲犬除外）', 60, 4.8, '#44403c', { left: 13 }],
+     ['• 每人低消一杯飲品或一份餐點', 69, 4.8, '#44403c', { left: 13 }],
+     ['營業時間｜10:00 – 21:00', 83, 5, '#78716c']]],
 };
+const TPL_CATS = [['all', '全部'], ['shop', '商號'], ['school', '學校'], ['med', '醫院'], ['corp', '企業'], ['event', '活動'], ['banner', '橫幅']];
+const TPL_CAT = {
+  對話框特賣: 'shop', 孟菲斯出清: 'shop', 藍點白框: 'shop', 黑黃新品: 'shop', 圓標特賣: 'shop', 夜市美食: 'shop',
+  咖啡午茶: 'shop', 手搖飲品: 'shop', 開業大吉: 'shop', 中秋禮盒: 'shop', 母親節優惠: 'shop', 聖誕派對: 'shop',
+  萬聖節活動: 'shop', 人氣菜單: 'shop', 加LINE好禮: 'shop', 店內須知: 'shop',
+  恭賀榜單: 'school', '研討會・科技': 'school', '研討會・人文': 'school', 社團招生: 'school', 運動賽事: 'school',
+  招生簡章: 'school', 校慶園遊會: 'school', 考試倒數: 'school', 校園宣導: 'school', 畢業典禮: 'school', 寒暑假營隊: 'school',
+  休診公告: 'med', 疫苗接種: 'med', 衛生防治: 'med', 免費健檢: 'med', 捐血活動: 'med', 就醫須知: 'med',
+  徵人啟事: 'corp', 徵才大字: 'corp', 緊急公告: 'corp', 尾牙春酒: 'corp', 員工旅遊: 'corp', 教育訓練: 'corp', 工安環保: 'corp', 連假公休: 'corp',
+  活動公告: 'event', 質感展覽: 'event', 霓虹派對: 'event', 文創市集: 'event', 講座課程: 'event', 節慶賀歲: 'event', 協尋啟事: 'event',
+  紅布條: 'banner', 慶典橫幅: 'banner', 特賣橫幅: 'banner', 畢業橫幅: 'banner', 動線指引: 'banner',
+};
+let curTplCat = 'all';
+function paintVisibleThumbs() {
+  for (const b of $('tpls').children) {
+    if (b.hidden) continue;
+    for (const t of b.querySelectorAll('.thumb .text')) {
+      if (!t.dataset.tp) { paintText(t); t.dataset.tp = '1'; }
+    }
+  }
+}
+for (const [id, label] of TPL_CATS) {
+  const cb = document.createElement('button');
+  cb.type = 'button';
+  cb.textContent = label;
+  cb.className = id === 'all' ? 'on' : '';
+  cb.onclick = () => {
+    curTplCat = id;
+    for (const x of $('tplcats').children) x.classList.toggle('on', x === cb);
+    for (const b of $('tpls').children) b.hidden = id !== 'all' && b.dataset.cat !== id;
+    if ($('tplpop').open) paintVisibleThumbs();
+  };
+  $('tplcats').append(cb);
+}
 for (const name in TPLS) {
   const b = document.createElement('button');
   b.textContent = name;
+  b.dataset.cat = TPL_CAT[name] || 'event';
   {
     const [tv, tArt, tLines] = TPLS[name], tL = tile(PAPER.A4, tv[0] === 'l', 5, 10, tv[1], tv[2]);
     b.insertAdjacentHTML('afterbegin', `<div class="thumb" style="aspect-ratio:${tL.W}/${tL.H};background:${tv[4]}">${tArt}${tLines.map(line).join('')}</div>`);
@@ -1139,10 +1436,7 @@ for (const name in TPLS) {
   $('tpls').append(b);
 }
 $('tplpop').addEventListener('toggle', () => {
-  if ($('tplpop').open && !$('tplpop').dataset.painted) {
-    $('tpls').querySelectorAll('.thumb .text').forEach(paintText);
-    $('tplpop').dataset.painted = '1';
-  }
+  if ($('tplpop').open) paintVisibleThumbs();
 });
 
 $('addImg').addEventListener('click', () => $('file').click());

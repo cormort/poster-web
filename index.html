@@ -3,11 +3,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>海報輸出</title>
-<meta name="description" content="免安裝的網頁海報編輯器：內建 60 多款範本、文字藝術、形狀與 QR 碼，A4／A3 分割列印成大海報，或直接存成 PDF、匯出 PNG。">
+<meta name="description" content="免安裝的網頁海報編輯器：內建 80 多款範本、文字藝術、形狀與 QR 碼，A4／A3 分割列印成大海報，或直接存成 PDF、匯出 PNG。">
 <meta name="theme-color" content="#eceef3">
 <meta property="og:type" content="website">
 <meta property="og:title" content="海報輸出 — 網頁海報編輯器">
-<meta property="og:description" content="內建 60 多款範本，A4 分割列印成任意大小海報，或存成 PDF／PNG。內容自動存在瀏覽器。">
+<meta property="og:description" content="內建 80 多款範本，A4 分割列印成任意大小海報，或存成 PDF／PNG。內容自動存在瀏覽器。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d6336c'/%3E%3Crect x='7' y='7' width='18' height='18' rx='3' fill='%23fff'/%3E%3C/svg%3E">
 <!-- 免費字型（SIL OFL 授權）由 Google Fonts 提供：只在用到時才下載該字的那一小塊；離線時退回系統字型 -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1649,6 +1649,217 @@ const TPLS = {
       <path d="M0 0H200L150 200H0Z" fill="#fbbf24"/><path d="M1120 0H920L970 200H1120Z" fill="#fbbf24"/>
       <path d="M232 22H888M232 178H888" stroke="#fde047" stroke-width="4"/>`, 1120, 200),
     [['喝酒不開車・開車不喝酒', 21, 5.6, '#ffffff']]],
+  '防颱整備': [['p', 2, 2, 5, '#0b2545'],
+    art(`<defs>${grad('g', '#0b2545', '#13678a')}</defs>${BG}
+      <g fill="none" stroke="#8ecae6" stroke-linecap="round"><path d="M200 146a52 52 0 0 1 52 52q0 34-40 66" stroke-width="16"/><path d="M200 250a52 52 0 0 1-52-52q0-34 40-66" stroke-width="16"/></g>
+      <circle cx="200" cy="198" r="22" fill="#ffd166"/>
+      <g stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".35"><path d="M52 160l-14 30M86 214l-14 30M330 150l-14 30M362 214l-14 30M44 246l-10 20M318 236l-10 20"/></g>
+      <rect x="30" y="288" width="340" height="206" rx="16" fill="#ffffff"/>
+      <g fill="none" stroke="#13678a" stroke-width="4" stroke-linejoin="round"><path d="M54 312h20v20h-20zM54 358h20v20h-20zM54 404h20v20h-20zM54 450h20v20h-20z"/></g>
+      <g fill="none" stroke="#e85d04" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M58 321l6 7 13-17M58 367l6 7 13-17M58 413l6 7 13-17M58 459l6 7 13-17"/></g>`),
+    [['防颱整備', 2.8, 15, '#ffffff'], ['颱風來襲前　請先做好四件事', 15.9, 5.2, '#ffd166'],
+     ['清理陽台、水溝與排水孔', 53.9, 5.2, '#0b2545', { left: 23 }], ['備妥飲水、糧食與手電筒', 61.9, 5.2, '#0b2545', { left: 23 }],
+     ['固定盆栽、招牌與門窗', 70, 5.2, '#0b2545', { left: 23 }], ['避免前往山區及海邊', 78, 5.2, '#0b2545', { left: 23 }],
+     ['災情通報 1999　緊急救援 119', 90.8, 5.4, '#ffffff', { left: 13 }]]],
+  '節約用水': [['p', 2, 2, 5, '#e0f4ff'],
+    art(`<rect width="400" height="574" fill="#e0f4ff"/>
+      <path d="M0 470q50-26 100 0t100 0 100 0 100 0V574H0Z" fill="#90d5ff"/><path d="M0 500q50-22 100 0t100 0 100 0 100 0V574H0Z" fill="#0284c7"/>
+      <path d="M200 118C254 196 296 238 296 296a96 96 0 1 1-192 0C104 238 146 196 200 118Z" fill="#0284c7"/>
+      <path d="M120 300a80 80 0 0 0 44 70" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity=".6"/>
+      <circle cx="58" cy="190" r="12" fill="#90d5ff"/><circle cx="342" cy="166" r="16" fill="#90d5ff"/><circle cx="352" cy="330" r="10" fill="#90d5ff"/><circle cx="52" cy="352" r="16" fill="#90d5ff"/>`),
+    [['節約用水', 3, 17, '#075985'], ['每一滴', 41.8, 10, '#ffffff'],
+     ['都珍貴', 50.2, 10, '#ffffff'], ['縮短淋浴・關緊水龍頭・洗米水澆花', 72.5, 5, '#075985'],
+     ['發現漏水請撥 1910', 90.8, 6.6, '#ffffff', { left: 21.4 }]]],
+  '志工招募': [['p', 2, 2, 5, '#fff4e6'],
+    art(`<rect width="400" height="574" fill="#fff4e6"/>
+      <path d="M0 0H400V250Q200 316 0 250Z" fill="#f76707"/>
+      <circle cx="40" cy="36" r="70" fill="#ffffff" opacity=".12"/><circle cx="372" cy="180" r="60" fill="#ffffff" opacity=".12"/>
+      <g fill="#ffe8cc"><circle cx="120" cy="196" r="20"/><path d="M84 268a36 44 0 0 1 72 0Z"/><circle cx="280" cy="196" r="20"/><path d="M244 268a36 44 0 0 1 72 0Z"/></g>
+      <g fill="#ffffff"><circle cx="200" cy="184" r="25"/><path d="M154 276a46 56 0 0 1 92 0Z"/></g>
+      <path transform="translate(200 250) scale(0.55)" d="M0 30C-28 10-34-6-26-18S-4-24 0-10C4-24 18-28 26-18S28 10 0 30Z" fill="#e03131"/>
+      <rect x="30" y="322" width="340" height="150" rx="16" fill="#ffffff" stroke="#ffc078" stroke-width="3"/>
+      <rect x="60" y="496" width="280" height="50" rx="25" fill="#e8590c"/>`),
+    [['志工招募', 2.7, 16, '#ffffff'], ['你的一小時　溫暖一座城市', 17.2, 5.6, '#fff3bf'],
+     ['對象｜年滿 16 歲，有服務熱忱', 58.9, 5, '#7c2d12', { left: 13.5 }], ['時段｜平日或假日，每次 3 小時', 64.5, 5, '#7c2d12', { left: 13.5 }],
+     ['項目｜導覽、關懷訪視、活動支援', 70, 5, '#7c2d12', { left: 13.5 }], ['提供｜教育訓練、保險與時數證明', 75.6, 5, '#7c2d12', { left: 13.5 }],
+     ['報名｜02-1234-5678', 88.3, 6, '#ffffff', { left: 20.4 }]]],
+  '道路施工': [['p', 2, 2, 5, '#ffc400'],
+    art(`<defs><pattern id="h" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="24" height="48" fill="#1a1a1a"/></pattern></defs>
+      <rect width="400" height="574" fill="#ffc400"/><rect width="400" height="40" fill="url(#h)"/><rect y="534" width="400" height="40" fill="url(#h)"/>
+      <path d="M200 62L282 204H118Z" fill="#ffffff" stroke="#d00000" stroke-width="15" stroke-linejoin="round"/>
+      <path d="M200 108V158" stroke="#1a1a1a" stroke-width="14" stroke-linecap="round"/><circle cx="200" cy="181" r="8" fill="#1a1a1a"/>
+      <rect x="28" y="366" width="344" height="150" rx="10" fill="#1a1a1a"/>`),
+    [['前方施工', 37.6, 20, '#1a1a1a'], ['請減速慢行　注意安全', 55.1, 7.4, '#b00000'],
+     ['路段｜○○路一段（1 號至 99 號）', 66.6, 4.9, '#ffffff', { left: 12 }], ['期間｜3/1 – 3/31　09:00–17:00', 72.2, 4.9, '#ffffff', { left: 12 }],
+     ['改道｜請行駛 ○○街 或 ○○路', 77.7, 4.9, '#ffffff', { left: 12 }], ['施工單位｜○○營造 02-1234-5678', 83.4, 4.6, '#ffc400', { left: 12 }]]],
+  '生日派對': [['p', 2, 2, 5, '#ff8fab'],
+    art(`<rect width="400" height="574" fill="#ff8fab"/>
+      <path d="M0 14Q200 70 400 14" fill="none" stroke="#ffffff" stroke-width="3"/>
+      <path d="M24 20l36 8-22 30zM184 42h36l-18 32z" fill="#ffd43b"/><path d="M78 32l36 6-22 30zM236 41l36-3-14 32z" fill="#4dabf7"/><path d="M131 39l36 3-20 31zM340 28l36-8-14 38z" fill="#69db7c"/><path d="M288 36l36-6-14 33z" fill="#ffffff"/>
+      <path d="M62 250q-10 40 4 90" fill="none" stroke="#ffffff" stroke-width="2"/><ellipse cx="62" cy="206" rx="34" ry="42" fill="#ffd43b"/><path d="M62 246l-7 11h14z" fill="#ffd43b"/><ellipse cx="50" cy="192" rx="6" ry="11" fill="#ffffff" opacity=".5"/><path d="M338 250q-10 40 4 90" fill="none" stroke="#ffffff" stroke-width="2"/><ellipse cx="338" cy="206" rx="34" ry="42" fill="#4dabf7"/><path d="M338 246l-7 11h14z" fill="#4dabf7"/><ellipse cx="326" cy="192" rx="6" ry="11" fill="#ffffff" opacity=".5"/><path d="M114 294q-10 40 4 90" fill="none" stroke="#ffffff" stroke-width="2"/><ellipse cx="114" cy="250" rx="34" ry="42" fill="#b197fc"/><path d="M114 290l-7 11h14z" fill="#b197fc"/><ellipse cx="102" cy="236" rx="6" ry="11" fill="#ffffff" opacity=".5"/><path d="M286 294q-10 40 4 90" fill="none" stroke="#ffffff" stroke-width="2"/><ellipse cx="286" cy="250" rx="34" ry="42" fill="#69db7c"/><path d="M286 290l-7 11h14z" fill="#69db7c"/><ellipse cx="274" cy="236" rx="6" ry="11" fill="#ffffff" opacity=".5"/>
+      <path d="M200 214q10 14 0 24q-10-10 0-24Z" fill="#ffd43b"/><rect x="195" y="238" width="10" height="32" fill="#ffffff"/>
+      <rect x="154" y="270" width="92" height="42" rx="8" fill="#fff0f6"/><rect x="128" y="308" width="144" height="54" rx="8" fill="#ffffff"/>
+      <path d="M128 320q12 20 24 0t24 0 24 0 24 0 24 0 24 0V316a8 8 0 0 0-8-8H136a8 8 0 0 0-8 8Z" fill="#e64980"/>
+      <rect x="30" y="378" width="340" height="164" rx="22" fill="#ffffff"/>`),
+    [['生日派對', 13.4, 17, '#ffffff'], ['○○ 滿 6 歲囉！', 67.7, 8, '#e64980', { left: 20.8 }],
+     ['3/20（六）14:00 – 17:00', 75.4, 5.6, '#495057', { left: 17 }], ['地點｜○○社區 交誼廳', 81.1, 5.2, '#495057', { left: 23.4 }],
+     ['帶著笑容來就好，不用準備禮物', 87.2, 4.8, '#e64980']]],
+  '二手市集': [['p', 2, 2, 5, '#f1e3c8'],
+    art(`<rect width="400" height="574" fill="#f1e3c8"/>
+      <path d="M0 0H400V60H0Z" fill="#2f6f4f"/><path d="M0 60h50v14a25 25 0 0 1-50 0zM100 60h50v14a25 25 0 0 1-50 0zM200 60h50v14a25 25 0 0 1-50 0zM300 60h50v14a25 25 0 0 1-50 0z" fill="#2f6f4f"/><path d="M50 60h50v14a25 25 0 0 1-50 0zM150 60h50v14a25 25 0 0 1-50 0zM250 60h50v14a25 25 0 0 1-50 0zM350 60h50v14a25 25 0 0 1-50 0z" fill="#ffffff"/>
+      <g transform="rotate(-5 200 306)"><path d="M56 262L92 234H344V346H92L56 318Z" fill="#d9480f"/><circle cx="84" cy="290" r="9" fill="#f1e3c8"/></g>
+      <path d="M40 404H360" stroke="#2f6f4f" stroke-width="3" stroke-dasharray="10 8"/><path d="M40 516H360" stroke="#2f6f4f" stroke-width="3" stroke-dasharray="10 8"/>`),
+    [['二手市集', 16.8, 19, '#2f6f4f'], ['舊愛換新歡　好物不浪費', 33, 6, '#5c3d1e'],
+     ['全場 50 元起', 46.3, 10, '#ffffff', { rot: -5, left: 26 }], ['衣物・書籍・玩具・家電', 63.2, 5.6, '#5c3d1e'],
+     ['4/17（六）10:00 – 16:00', 72.9, 6.4, '#2f6f4f', { left: 12.3 }], ['地點｜○○公園 廣場', 79.3, 5.4, '#5c3d1e', { left: 25.1 }],
+     ['擺攤免費，請先登記', 84.7, 5, '#d9480f'], ['請自備購物袋　響應減塑', 92.7, 5, '#2f6f4f']]],
+  '婚禮迎賓': [['p', 2, 2, 5, '#fbf7f0'],
+    art(`<rect width="400" height="574" fill="#fbf7f0"/><rect x="16" y="16" width="368" height="542" fill="none" stroke="#b08d57" stroke-width="1.5"/>
+      <circle cx="200" cy="268" r="150" fill="none" stroke="#c9b48a" stroke-width="1.5"/>
+      <g fill="#8a9a7b"><ellipse cx="293" cy="140" rx="15" ry="6" transform="rotate(64 293 140)"/><ellipse cx="337" cy="189" rx="15" ry="6" transform="rotate(88 337 189)"/><ellipse cx="357" cy="251" rx="15" ry="6" transform="rotate(112 357 251)"/><ellipse cx="350" cy="317" rx="15" ry="6" transform="rotate(136 350 317)"/><ellipse cx="317" cy="374" rx="15" ry="6" transform="rotate(160 317 374)"/><ellipse cx="117" cy="383" rx="15" ry="6" transform="rotate(188 117 383)"/><ellipse cx="77" cy="339" rx="15" ry="6" transform="rotate(212 77 339)"/><ellipse cx="59" cy="283" rx="15" ry="6" transform="rotate(236 59 283)"/><ellipse cx="65" cy="224" rx="15" ry="6" transform="rotate(260 65 224)"/><ellipse cx="94" cy="173" rx="15" ry="6" transform="rotate(284 94 173)"/><ellipse cx="142" cy="138" rx="15" ry="6" transform="rotate(308 142 138)"/></g>
+      <g fill="#b7c2a3"><ellipse cx="306" cy="173" rx="15" ry="6" transform="rotate(20 306 173)"/><ellipse cx="335" cy="224" rx="15" ry="6" transform="rotate(44 335 224)"/><ellipse cx="341" cy="283" rx="15" ry="6" transform="rotate(68 341 283)"/><ellipse cx="323" cy="339" rx="15" ry="6" transform="rotate(92 323 339)"/><ellipse cx="283" cy="383" rx="15" ry="6" transform="rotate(116 283 383)"/><ellipse cx="83" cy="374" rx="15" ry="6" transform="rotate(256 83 374)"/><ellipse cx="50" cy="317" rx="15" ry="6" transform="rotate(280 50 317)"/><ellipse cx="43" cy="251" rx="15" ry="6" transform="rotate(304 43 251)"/><ellipse cx="63" cy="189" rx="15" ry="6" transform="rotate(328 63 189)"/><ellipse cx="107" cy="140" rx="15" ry="6" transform="rotate(352 107 140)"/><ellipse cx="167" cy="113" rx="15" ry="6" transform="rotate(376 167 113)"/></g>
+      <path transform="translate(200 420) scale(0.5)" d="M0 30C-28 10-34-6-26-18S-4-24 0-10C4-24 18-28 26-18S28 10 0 30Z" fill="#c98b8b"/>`),
+    [['WELCOME', 8.9, 8, '#b08d57', { font: '"Noto Serif TC",serif', left: 27.6 }], ['我們結婚了', 33.7, 7, '#6b5b45', { font: '"Noto Serif TC",serif' }],
+     ['志明 ＆ 春嬌', 42.9, 10, '#4a3f30', { font: '"Noto Serif TC",serif', left: 22.5 }], ['2027.05.15', 54.3, 6, '#b08d57', { font: '"Noto Serif TC",serif', left: 33.7 }],
+     ['誠摯邀請您　分享我們的喜悅', 80.5, 5, '#6b5b45', { font: '"Noto Serif TC",serif' }], ['○○會館 2F 宴會廳　18:00 入席', 86.9, 4.6, '#6b5b45', { font: '"Noto Serif TC",serif', left: 16.3 }]]],
+  '社區公告': [['p', 2, 2, 5, '#f8fafc'],
+    art(`<rect width="400" height="574" fill="#f8fafc"/><rect width="400" height="124" fill="#1d4e89"/><rect y="124" width="400" height="8" fill="#f7b801"/>
+      <rect x="28" y="156" width="344" height="58" rx="8" fill="#dbeafe"/>
+      <path d="M28 268H372M28 316H372M28 364H372M28 412H372" stroke="#cbd5e1" stroke-width="2"/>
+      <rect x="28" y="440" width="344" height="52" rx="8" fill="#fff3cd" stroke="#f7b801" stroke-width="2"/>`),
+    [['社區公告', 4.5, 15, '#ffffff'], ['主旨｜電梯年度保養', 29.6, 6.4, '#1d4e89', { left: 11.5 }],
+     ['日期｜3/20（六）', 40.7, 5.2, '#1e293b', { left: 9 }], ['時間｜09:00 – 12:00', 49, 5.2, '#1e293b', { left: 9 }],
+     ['範圍｜A 棟、B 棟 客梯', 57.4, 5.2, '#1e293b', { left: 9 }], ['說明｜保養期間請改走樓梯', 65.8, 5.2, '#1e293b', { left: 9 }],
+     ['長輩或行動不便者請洽管理室協助', 79.2, 4.8, '#7a4b00'], ['○○社區管理委員會　敬啟', 89.1, 5.2, '#1d4e89', { left: 18.8 }]]],
+  '寵物協尋': [['p', 2, 2, 5, '#fff200'],
+    art(`<rect width="400" height="574" fill="#fff200"/><rect width="400" height="110" fill="#d00000"/>
+      <rect x="70" y="128" width="260" height="200" rx="10" fill="#ffffff" stroke="#1a1a1a" stroke-width="5"/>
+      <g transform="translate(200 208) scale(1.7)" fill="#d6d3d1" opacity="1"><ellipse cy="14" rx="22" ry="18"/><circle cx="-26" cy="-8" r="9"/><circle cx="-10" cy="-22" r="10"/><circle cx="10" cy="-22" r="10"/><circle cx="26" cy="-8" r="9"/></g>
+      <rect y="492" width="400" height="82" fill="#1a1a1a"/>`),
+    [['寵物協尋', 2.2, 18, '#ffffff'], ['（請換上寵物照片）', 49.9, 4.8, '#78716c'],
+     ['名字｜小黑（米克斯・公・3 歲）', 59.8, 5.4, '#1a1a1a', { left: 9 }], ['特徵｜紅色項圈、左耳缺角', 65.9, 5.4, '#1a1a1a', { left: 9 }],
+     ['走失｜3/20 晚間 ○○公園附近', 72, 5.4, '#1a1a1a', { left: 9 }], ['膽小請勿追趕，看到請先來電', 78.4, 5.4, '#d00000'],
+     ['0912-345-678', 88.3, 11, '#fff200', { left: 12.3 }]]],
+  '音樂會': [['p', 2, 2, 5, '#1b1036'],
+    art(`<defs>${grad('g', '#1b1036', '#4a1d5e')}</defs>${BG}
+      <circle cx="312" cy="86" r="52" fill="#f4c95d"/><circle cx="312" cy="86" r="66" fill="none" stroke="#f4c95d" opacity=".4"/><circle cx="312" cy="86" r="80" fill="none" stroke="#f4c95d" opacity=".2"/>
+      <g fill="none" stroke="#ffffff" stroke-width="1.5" opacity=".55"><path d="M0 300C110 240 260 380 400 290M0 312C110 252 260 392 400 302M0 324C110 264 260 404 400 314M0 336C110 276 260 416 400 326M0 348C110 288 260 428 400 338"/></g>
+      <g fill="#f4c95d" stroke="#f4c95d" stroke-width="4"><ellipse cx="92" cy="304" rx="10" ry="7" transform="rotate(-20 92 304)"/><path d="M100 300V252" fill="none"/><ellipse cx="236" cy="350" rx="10" ry="7" transform="rotate(-20 236 350)"/><path d="M244 346V298l34 8v46" fill="none"/><ellipse cx="270" cy="356" rx="10" ry="7" transform="rotate(-20 270 356)"/></g>`),
+    [['春夜', 6, 19, '#ffffff', { font: '"Noto Serif TC",serif', left: 9 }], ['音樂會', 22.7, 19, '#ffffff', { font: '"Noto Serif TC",serif', left: 9 }],
+     ['SPRING NIGHT CONCERT', 40.3, 4.4, '#f4c95d', { left: 9.5 }], ['蕭邦・德布西・台灣民謠', 72.1, 6, '#f4c95d', { font: '"Noto Serif TC",serif', left: 9 }],
+     ['4/17（六）19:30 開演', 78.6, 5.4, '#ffffff', { left: 9 }], ['○○文化中心 演藝廳', 84.2, 5.4, '#ffffff', { left: 9 }],
+     ['免費入場　自由入座　19:00 開放進場', 90.4, 4.6, '#d8c7e8', { left: 9 }]]],
+  '淨灘活動': [['p', 2, 2, 5, '#bdebf5'],
+    art(`<rect width="400" height="574" fill="#bdebf5"/><circle cx="338" cy="186" r="34" fill="#ffd43b"/>
+      <path d="M0 236q50-28 100 0t100 0 100 0 100 0V574H0Z" fill="#22b8cf"/><path d="M0 274q50-26 100 0t100 0 100 0 100 0V574H0Z" fill="#0c8599"/>
+      <path d="M0 350Q120 306 220 340T400 326V574H0Z" fill="#ffe8b8"/>
+      <g transform="rotate(12 86 226)"><rect x="70" y="190" width="32" height="70" rx="9" fill="#e7f5ff" stroke="#0c8599" stroke-width="3"/><rect x="78" y="176" width="16" height="14" fill="#e03131"/><rect x="70" y="212" width="32" height="20" fill="#74c0fc"/></g>
+      <path d="M322 296l9 20 22 2-17 15 5 22-19-12-19 12 5-22-17-15 22-2z" fill="#f76707"/>`),
+    [['一起淨灘', 2.6, 17, '#0b7285'], ['把海灘還給大海', 17.3, 7, '#0b7285'],
+     ['5/15（六）08:00 – 11:00', 64.2, 6.4, '#7c4a03', { left: 12.3 }], ['集合｜○○海水浴場 停車場', 70.6, 5.2, '#5c3d1e', { left: 18.2 }],
+     ['請自備｜水壺、帽子、防滑鞋', 75.9, 5.2, '#5c3d1e'], ['現場提供｜手套、夾子、垃圾袋', 81.1, 5.2, '#5c3d1e'],
+     ['報名即贈環保餐具　限額 100 名', 89.6, 5.6, '#d9480f', { left: 10 }]]],
+  '露天電影院': [['p', 2, 2, 5, '#0f172a'],
+    art(`<defs>${grad('g', '#0f172a', '#312e81')}</defs>${BG}
+      <g fill="#ffffff"><circle cx="40" cy="36" r="2"/><circle cx="96" cy="112" r="2"/><circle cx="352" cy="34" r="2.5"/><circle cx="368" cy="116" r="2"/><circle cx="28" cy="134" r="2.5"/><circle cx="312" cy="126" r="1.5"/></g>
+      <path d="M200 428L62 160H338Z" fill="#fde68a" opacity=".16"/>
+      <path d="M78 330V356M322 330V356" stroke="#94a3b8" stroke-width="8"/><rect x="52" y="148" width="296" height="186" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="6"/>
+      <path d="M0 392Q200 330 400 392V574H0Z" fill="#14532d"/><path d="M0 396Q200 350 400 396V574H0Z" fill="#166534"/>
+      <g fill="#0f172a"><circle cx="96" cy="392" r="13"/><path d="M74 424a22 22 0 0 1 44 0z"/><circle cx="146" cy="388" r="13"/><path d="M124 420a22 22 0 0 1 44 0z"/><circle cx="254" cy="388" r="13"/><path d="M232 420a22 22 0 0 1 44 0z"/><circle cx="304" cy="392" r="13"/><path d="M282 424a22 22 0 0 1 44 0z"/></g>`),
+    [['露天電影院', 6.7, 14, '#fde68a'], ['今晚放映', 30.2, 6, '#64748b'],
+     ['《片名》', 36.3, 14, '#0f172a'], ['普遍級・片長 100 分鐘', 50.2, 5, '#475569', { left: 24.3 }],
+     ['6/5（六）19:00 入場', 76.5, 7, '#fde68a', { left: 16.3 }], ['○○公園 大草坪・免費觀賞', 83.7, 5.6, '#ffffff', { left: 15.8 }],
+     ['請自備野餐墊　雨天順延一週', 90.6, 5, '#bbf7d0']]],
+  '會議室守則': [['p', 2, 2, 5, '#ffffff'],
+    art(`<rect width="400" height="574" fill="#ffffff"/><rect width="400" height="138" fill="#1e293b"/><rect x="36" y="112" width="60" height="6" fill="#38bdf8"/>
+      <g fill="#38bdf8"><circle cx="62" cy="186" r="24"/><circle cx="62" cy="254" r="24"/><circle cx="62" cy="322" r="24"/><circle cx="62" cy="390" r="24"/><circle cx="62" cy="458" r="24"/></g>
+      <path d="M100 220H366M100 288H366M100 356H366M100 424H366" stroke="#e2e8f0" stroke-width="2"/>
+      <rect y="512" width="400" height="62" fill="#f1f5f9"/>`),
+    [['會議室守則', 5.4, 13, '#ffffff', { left: 9 }], ['1', 29.5, 7, '#ffffff', { left: 13.57 }],
+     ['請先預約，準時開始', 29.9, 6, '#1e293b', { left: 26 }], ['2', 41.3, 7, '#ffffff', { left: 13.57 }],
+     ['手機靜音，專心討論', 41.7, 6, '#1e293b', { left: 26 }], ['3', 53.2, 7, '#ffffff', { left: 13.57 }],
+     ['結論與分工當場確認', 53.6, 6, '#1e293b', { left: 26 }], ['4', 65, 7, '#ffffff', { left: 13.57 }],
+     ['準時結束，禮讓下一組', 65.4, 6, '#1e293b', { left: 26 }], ['5', 76.9, 7, '#ffffff', { left: 13.57 }],
+     ['關燈關冷氣，桌椅歸位', 77.3, 6, '#1e293b', { left: 26 }], ['設備問題請洽總務 分機 123', 92.5, 5, '#475569', { left: 19.3 }]]],
+  '隨手關燈': [['p', 2, 2, 5, '#14532d'],
+    art(`<rect width="400" height="574" fill="#14532d"/><circle cx="200" cy="212" r="146" fill="#166534"/><circle cx="200" cy="212" r="112" fill="#15803d"/>
+      <path d="M200 118a78 78 0 0 1 46 141q-12 10-12 27H166q0-17-12-27A78 78 0 0 1 200 118Z" fill="#fde047"/>
+      <path d="M180 284V232l-14-18M220 284V232l14-18M180 232h40" fill="none" stroke="#ca8a04" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="166" y="290" width="68" height="13" rx="6" fill="#e5e7eb"/><rect x="172" y="307" width="56" height="13" rx="6" fill="#d1d5db"/><path d="M182 324h36q-4 14-18 14t-18-14Z" fill="#9ca3af"/>
+      <rect x="40" y="480" width="320" height="56" rx="28" fill="#fde047"/>`),
+    [['節能減碳　從你我開始', 3.6, 5.6, '#bbf7d0'], ['隨手關燈', 61, 19, '#ffffff'],
+     ['最後離開的人，請關燈、關冷氣', 78, 5.2, '#bbf7d0'], ['冷氣設定 26–28°C', 85.6, 7, '#14532d', { left: 20.9 }]]],
+  '洗手七字訣': [['p', 2, 2, 5, '#e6fcf5'],
+    art(`<rect width="400" height="574" fill="#e6fcf5"/><rect width="400" height="104" fill="#0ca678"/>
+      <g fill="#ffffff"><rect x="30" y="120" width="340" height="44" rx="22"/><rect x="30" y="172" width="340" height="44" rx="22"/><rect x="30" y="224" width="340" height="44" rx="22"/><rect x="30" y="276" width="340" height="44" rx="22"/><rect x="30" y="328" width="340" height="44" rx="22"/><rect x="30" y="380" width="340" height="44" rx="22"/><rect x="30" y="432" width="340" height="44" rx="22"/></g>
+      <g fill="#0ca678"><circle cx="56" cy="142" r="24"/><circle cx="56" cy="194" r="24"/><circle cx="56" cy="246" r="24"/><circle cx="56" cy="298" r="24"/><circle cx="56" cy="350" r="24"/><circle cx="56" cy="402" r="24"/><circle cx="56" cy="454" r="24"/></g>
+      <g fill="none" stroke="#96f2d7" stroke-width="3"><circle cx="376" cy="26" r="10"/><circle cx="372" cy="78" r="8"/><circle cx="30" cy="80" r="10"/><circle cx="22" cy="30" r="6"/></g>
+      <rect y="490" width="400" height="84" fill="#087f5b"/>`),
+    [['洗手七字訣', 3.2, 14, '#ffffff'], ['內', 21.6, 7.5, '#ffffff', { left: 10.25 }],
+     ['掌心對掌心搓揉', 22.4, 5.6, '#0b5345', { left: 24 }], ['外', 30.7, 7.5, '#ffffff', { left: 10.25 }],
+     ['搓揉手背與手指', 31.5, 5.6, '#0b5345', { left: 24 }], ['夾', 39.7, 7.5, '#ffffff', { left: 10.25 }],
+     ['指縫交叉搓洗', 40.5, 5.6, '#0b5345', { left: 24 }], ['弓', 48.8, 7.5, '#ffffff', { left: 10.25 }],
+     ['手指彎曲搓指背', 49.6, 5.6, '#0b5345', { left: 24 }], ['大', 57.8, 7.5, '#ffffff', { left: 10.25 }],
+     ['握住大拇指旋轉', 58.6, 5.6, '#0b5345', { left: 24 }], ['立', 66.9, 7.5, '#ffffff', { left: 10.25 }],
+     ['指尖立於掌心搓洗', 67.7, 5.6, '#0b5345', { left: 24 }], ['腕', 76, 7.5, '#ffffff', { left: 10.25 }],
+     ['清洗手腕', 76.8, 5.6, '#0b5345', { left: 24 }], ['濕・搓・沖・捧・擦', 87, 7, '#ffffff'],
+     ['用肥皂搓洗至少 20 秒', 93.9, 5, '#96f2d7', { left: 25.8 }]]],
+  '包浩斯幾何': [['p', 2, 2, 5, '#f4efe3'],
+    art(`<rect width="400" height="574" fill="#f4efe3"/>
+      <rect width="100" height="100" fill="#e03c27"/><path d="M100 100a100 100 0 0 1 100-100V100Z" fill="#111111"/><rect x="200" width="100" height="100" fill="#f4c430"/><circle cx="250" cy="50" r="34" fill="#1d4eaf"/><path d="M300 0H400V100Z" fill="#1d4eaf"/>
+      <circle cx="50" cy="150" r="50" fill="#1d4eaf"/><circle cx="50" cy="150" r="22" fill="#f4efe3"/><rect x="100" y="100" width="100" height="100" fill="#f4c430"/><path d="M100 200L150 100L200 200Z" fill="#e03c27"/><path d="M200 100a100 100 0 0 1 100 100H200Z" fill="#e03c27"/><path d="M300 110H400M300 130H400M300 150H400M300 170H400M300 190H400" stroke="#111111" stroke-width="10"/>
+      <path d="M0 200H100L0 300Z" fill="#f4c430"/><path d="M100 250a50 50 0 0 1 100 0Z" fill="#1d4eaf"/><path d="M100 300a50 50 0 0 1 100 0Z" fill="#111111"/><rect x="200" y="200" width="100" height="100" fill="#111111"/><circle cx="250" cy="250" r="34" fill="#f4efe3"/><path d="M400 200V300a100 100 0 0 1-100-100Z" fill="#e03c27"/>
+      <rect y="300" width="400" height="8" fill="#111111"/><rect x="30" y="430" width="56" height="8" fill="#e03c27"/>`),
+    [['形・色・構成', 56, 12, '#111111', { left: 7 }], ['BAUHAUS DESIGN EXHIBITION', 68.2, 4.4, '#1d4eaf', { left: 7.5 }],
+     ['4/17 – 6/5　週一休館', 79.4, 6, '#111111', { left: 7.5 }], ['○○美術館 一樓特展室', 85.5, 5.4, '#111111', { left: 7.5 }],
+     ['全票 200 元　學生 100 元', 91.5, 5.4, '#c02a17', { left: 7.5 }]]],
+  '瑞士網格': [['p', 2, 2, 5, '#ffffff'],
+    art(`<rect width="400" height="574" fill="#ffffff"/><path d="M120 0V574M210 0V574M300 0V574" stroke="#000000" opacity=".07"/>
+      <circle cx="304" cy="150" r="100" fill="#d6001c"/><path d="M30 288H370" stroke="#111111" stroke-width="6"/><path d="M30 444H370" stroke="#111111" stroke-width="2"/>`),
+    [['07', 11.9, 34, '#111111', { left: 6.5 }], ['公開講座', 51.5, 16, '#111111', { left: 7 }],
+     ['設計，讓資訊被看見', 66.2, 7.4, '#d6001c', { left: 7.5 }], ['5/15（六）', 80, 5.4, '#111111', { left: 7.5 }],
+     ['14:00 – 16:00', 85.6, 5.2, '#111111', { left: 7.5 }], ['○○大學 國際會議廳', 80.2, 4.8, '#111111', { left: 46.5 }],
+     ['免費參加　請先報名', 85.8, 4.8, '#111111', { left: 46.5 }], ['主講｜○○○ 設計總監', 91.7, 4.8, '#666666', { left: 46.5 }]]],
+  '粗框快閃店': [['p', 2, 2, 5, '#ffd400'],
+    art(`<rect width="400" height="574" fill="#ffd400"/>
+      <g stroke="#000000" stroke-width="5"><rect x="40" y="44" width="334" height="150" fill="#000000"/><rect x="28" y="32" width="334" height="150" fill="#ffffff"/>
+      <rect x="40" y="224" width="334" height="124" fill="#000000"/><rect x="28" y="212" width="334" height="124" fill="#ff5ca8"/>
+      <rect x="40" y="378" width="334" height="166" fill="#000000"/><rect x="28" y="366" width="334" height="166" fill="#ffffff"/>
+      <path transform="translate(6 466)" d="M340 10l10 24 26-6-12 24 20 16-25 7 1 26-20-16-20 16 1-26-25-7 20-16-12-24 26 6z" fill="#3a7cff"/></g>`),
+    [['快閃店', 8.6, 24, '#000000', { left: 12.5 }], ['只開三天', 40.2, 18, '#000000', { left: 12.5 }],
+     ['3/19（五）– 3/21（日）', 66.9, 6.6, '#000000', { left: 12 }], ['每日 11:00 – 20:00', 73.4, 6, '#000000', { left: 12 }],
+     ['○○文創園區 5 號倉庫', 79.4, 6, '#000000', { left: 12 }], ['前 50 名送限定貼紙', 85.6, 6, '#d6006c', { left: 12 }]]],
+  '藍圖工作坊': [['p', 2, 2, 5, '#0b3a6f'],
+    art(`<rect width="400" height="574" fill="#0b3a6f"/><path d="M20 0V574M40 0V574M60 0V574M80 0V574M100 0V574M120 0V574M140 0V574M160 0V574M180 0V574M200 0V574M220 0V574M240 0V574M260 0V574M280 0V574M300 0V574M320 0V574M340 0V574M360 0V574M380 0V574M0 20H400M0 40H400M0 60H400M0 80H400M0 100H400M0 120H400M0 140H400M0 160H400M0 180H400M0 200H400M0 220H400M0 240H400M0 260H400M0 280H400M0 300H400M0 320H400M0 340H400M0 360H400M0 380H400M0 400H400M0 420H400M0 440H400M0 460H400M0 480H400M0 500H400M0 520H400M0 540H400M0 560H400" stroke="#ffffff" stroke-width=".6" opacity=".12"/>
+      <rect x="16" y="16" width="368" height="542" fill="none" stroke="#bedcff" stroke-width="1.5" opacity=".7"/>
+      <g fill="none" stroke="#e8f3ff" stroke-width="3" stroke-linejoin="round"><path d="M200 172L292 218V310L200 356L108 310V218Z"/><path d="M108 218L200 264L292 218M200 264V356"/><circle cx="246" cy="290" r="0"/></g>
+      <g fill="none" stroke="#aee1ff" stroke-width="1.5" stroke-dasharray="6 5"><path d="M108 310L200 264L292 310M200 172V264"/></g>
+      <g stroke="#ffd27a" stroke-width="1.5" fill="none"><path d="M318 218V310M311 218H325M311 310H325M108 372L200 418M104 379l8-14M196 425l8-14"/></g>`),
+    [['創客工作坊', 5.6, 14, '#ffffff'], ['MAKER WORKSHOP', 18.1, 5, '#aee1ff', { left: 25.5 }],
+     ['90 mm', 44.5, 3.6, '#ffd27a', { left: 83 }], ['100 mm', 70.3, 3.6, '#ffd27a', { left: 25 }],
+     ['從畫圖到動手，一天做出作品', 76.4, 5.6, '#ffd27a'], ['6/5（六）09:00 – 16:00', 82.4, 5.4, '#ffffff', { left: 19.8 }],
+     ['○○國中 生活科技教室・限 24 人', 88.2, 5, '#ffffff', { left: 12.7 }]]],
+  '和風茶會': [['p', 2, 2, 5, '#fafaf5'],
+    art(`<rect width="400" height="574" fill="#fafaf5"/><circle cx="150" cy="216" r="112" fill="#d93a2a"/>
+      <path d="M58 262H242Q238 352 176 358H124Q62 352 58 262Z" fill="#1a1a18"/><rect x="122" y="358" width="56" height="12" fill="#1a1a18"/><path d="M58 262H242L240 280H60Z" fill="#5c564c"/>
+      <g fill="none" stroke="#fafaf5" stroke-width="4" stroke-linecap="round"><path d="M122 238q-12-16 0-32t0-32M150 238q-12-16 0-32t0-32M178 238q-12-16 0-32t0-32"/></g>
+      <path d="M36 424H364" stroke="#c9a961" stroke-width="2"/>`),
+    [['春日茶會', 7, 16, '#1a1a18', { font: '"Noto Serif TC",serif', left: 74, vert: 1 }], ['一期一會　靜心品茗', 76.8, 6.4, '#d93a2a', { font: '"Noto Serif TC",serif', left: 9 }],
+     ['4/17（六）14:00', 83.8, 5.4, '#1a1a18', { font: '"Noto Serif TC",serif', left: 9 }], ['○○茶空間・每席 600 元・限 12 席', 89.8, 5.2, '#5c564c', { font: '"Noto Serif TC",serif', left: 9 }]]],
+  '蒸汽波之夜': [['p', 2, 2, 5, '#1a0938'],
+    art(`<defs><linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0938"/><stop offset=".6" stop-color="#7a1f6b"/><stop offset="1" stop-color="#e85d9c"/></linearGradient><linearGradient id="u" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#ff6ec7"/></linearGradient><mask id="m"><rect width="400" height="574" fill="#fff"/><path d="M80 262H320M80 284H320M80 306H320M80 328H320" stroke="#000" stroke-width="8"/></mask></defs>
+      <rect width="400" height="342" fill="url(#v)"/><circle cx="200" cy="240" r="102" fill="url(#u)" mask="url(#m)"/>
+      <rect y="340" width="400" height="234" fill="#1a0938"/><path d="M0 348H400M0 362H400M0 382H400M0 410H400M0 450H400M0 506H400M2 340L-628 574M24 340L-536 574M46 340L-444 574M68 340L-352 574M90 340L-260 574M112 340L-168 574M134 340L-76 574M156 340L16 574M178 340L108 574M200 340L200 574M222 340L292 574M244 340L384 574M266 340L476 574M288 340L568 574M310 340L660 574M332 340L752 574M354 340L844 574M376 340L936 574M398 340L1028 574" stroke="#00f5ff" stroke-width="1.5" opacity=".45"/><path d="M0 340H400" stroke="#00f5ff" stroke-width="3"/>
+      <rect x="40" y="412" width="320" height="136" rx="12" fill="#1a0938" opacity=".88"/>
+      <g fill="#ffffff"><circle cx="40" cy="150" r="2"/><circle cx="84" cy="190" r="1.5"/><circle cx="352" cy="172" r="2"/><circle cx="326" cy="140" r="1.5"/></g>`),
+    [['復古之夜', 4, 18, '#ff6ec7', { fill: 'linear|90|50|#ff6ec7|#00f5ff|#ffffff' }], ['80s RETRO DANCE PARTY', 19.2, 5, '#ffd166', { left: 18.7 }],
+     ['6/5（六）20:00 – 24:00', 74.1, 6.2, '#ffffff', { left: 15.3 }], ['○○展演空間 B1', 80.8, 6, '#00f5ff', { left: 27.4 }],
+     ['穿復古裝入場送飲料一杯', 88, 5.4, '#ffd166']]],
+  '歡迎蒞臨橫幅': [['l', 4, 1, 5, '#7b1e3b'],
+    art(`<defs>${grad('g', '#7b1e3b', '#b23a48')}</defs>${BG}
+      <rect x="12" y="12" width="1096" height="176" fill="none" stroke="#f4c95d" stroke-width="3"/>
+      <path d="M12 60Q60 60 60 12M1108 60Q1060 60 1060 12M12 140Q60 140 60 188M1108 140Q1060 140 1060 188" fill="none" stroke="#f4c95d" stroke-width="3"/>`, 1120, 200),
+    [['熱烈歡迎　貴賓蒞臨指導', 17, 7, '#ffffff', { font: '"Noto Serif TC",serif' }], ['○○機關 全體同仁　敬上', 69, 2.6, '#f4c95d']]],
 };
 const TPL_CATS = [['all', '全部'], ['gov', '公部門'], ['shop', '商號'], ['school', '學校'], ['med', '醫院'], ['corp', '企業'], ['event', '活動'], ['life', '生活'], ['banner', '橫幅']];
 const TPL_CAT = {
@@ -1667,6 +1878,14 @@ const TPL_CAT = {
   門診時間表: 'med',
   房屋出租: 'life',
   政令宣導橫幅: 'banner',
+  防颱整備: 'gov', 節約用水: 'gov', 志工招募: 'gov', 道路施工: 'gov',
+  生日派對: 'life', 二手市集: 'life', 婚禮迎賓: 'life', 社區公告: 'life', 寵物協尋: 'life', 和風茶會: 'life',
+  音樂會: 'event', 淨灘活動: 'event', 露天電影院: 'event', 包浩斯幾何: 'event', 瑞士網格: 'event', 蒸汽波之夜: 'event',
+  會議室守則: 'corp', 隨手關燈: 'corp',
+  洗手七字訣: 'med',
+  粗框快閃店: 'shop',
+  藍圖工作坊: 'school',
+  歡迎蒞臨橫幅: 'banner',
 };
 let curTplCat = 'all';
 function paintVisibleThumbs() {

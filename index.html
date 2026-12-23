@@ -518,7 +518,17 @@ async function initAssetsFromIDB() {
 }
 function idbPut(id, val) {
   if (!idbDb) return;
-  try { idbDb.transaction('assets', 'readwrite').objectStore('assets').put(val, id); } catch {}
+  try {
+    const tx = idbDb.transaction('assets', 'readwrite');
+    tx.onabort = idbFail;
+    tx.objectStore('assets').put(val, id);
+  } catch { idbFail(); }
+}
+// 圖片寫不進 IndexedDB：改把圖片一起存進 localStorage；放不下時 commit 會顯示警告
+function idbFail() {
+  idbReady = false;
+  clearTimeout(timer);
+  timer = setTimeout(commit, 400);
 }
 function fnv1a(s) {
   let h = 2166136261;
@@ -641,13 +651,18 @@ function data(bundleAssets = false) {
         if (id) { el.dataset[ik] = id; delete el.dataset[k]; if (bundleAssets) used[id] = assets.get(id); }
       }
     }
+    // 形狀的 src 與文字框的 --fg 都內含整張填色圖，load 會從 data-* 重畫，不存
+    if (el.tagName === 'IMG' && artOf(el)) el.removeAttribute('src');
+    if (el.dataset.ffimgId) el.style.removeProperty('--fg');
   }
   return JSON.stringify(bundleAssets ? { v, html: c.innerHTML, assets: used } : { v, html: c.innerHTML });
 }
 
 // 專案檔可能來自別人：不直接塞 innerHTML，只照白名單重建文字與 data: 圖片，事件屬性與 script 一律丟掉
+// 回傳找不到圖片本體的數量（IndexedDB 讀不到時）
 function load(d) {
   clearPendingOp();
+  let missing = 0;
   if (d.assets && typeof d.assets === 'object') {
     for (const [id, u] of Object.entries(d.assets)) if (typeof u === 'string' && IMG_URI.test(u)) { assets.set(id, u); idbPut(id, u); }
   }
@@ -656,14 +671,15 @@ function load(d) {
   $('bgimgm').value = 'cover';
   $('bgimgt').value = '';
   for (const k of KEYS) if (d.v?.[k] != null) $(k).value = d.v[k];
-  if (d.v?.bgimgid) { const u = resolveAsset(d.v.bgimgid); if (u) $('bgimg').value = u; }
+  if (d.v?.bgimgid) { const u = resolveAsset(d.v.bgimgid); if (u) $('bgimg').value = u; else missing++; }
   poster.innerHTML = '';
   for (const s of new DOMParser().parseFromString(String(d.html || ''), 'text/html').body.children) {
     const img = s.tagName === 'IMG', rawSrc = s.getAttribute('src') || '', aidSrc = s.dataset.aid ? resolveAsset(s.dataset.aid) : '';
     const src = img ? (IMG_URI.test(rawSrc) ? rawSrc : aidSrc) : '';
-    if (img ? !src : s.tagName !== 'DIV') continue;
+    if (img && !src && !artOf(s)) { missing++; continue; }
+    if (!img && s.tagName !== 'DIV') continue;
     const el = img ? new Image() : document.createElement('div');
-    if (img) { el.src = src; el.draggable = false; } else el.textContent = s.textContent;
+    if (img) { if (src) el.src = src; el.draggable = false; } else el.textContent = s.textContent;
     el.className = img ? 'el' : 'el text';
     el.style.cssText = s.style.cssText;
     for (const k of [...el.style]) if (/url\(|image(-set)?\(|src\(|cross-fade\(|element\(/i.test(el.style.getPropertyValue(k))) el.style.removeProperty(k);
@@ -672,8 +688,8 @@ function load(d) {
       const p = el.dataset.vb.split(' ').map(Number);
       if (p.length !== 2 || !p.every(n => isFinite(n) && n > 0)) { delete el.dataset.vb; delete el.dataset.body; }
     }
-    if (el.dataset.fimgId && !el.dataset.fimg) { const u = resolveAsset(el.dataset.fimgId); if (u) el.dataset.fimg = u; }
-    if (el.dataset.ffimgId && !el.dataset.ffimg) { const u = resolveAsset(el.dataset.ffimgId); if (u) el.dataset.ffimg = u; }
+    if (el.dataset.fimgId && !el.dataset.fimg) { const u = resolveAsset(el.dataset.fimgId); if (u) el.dataset.fimg = u; else missing++; }
+    if (el.dataset.ffimgId && !el.dataset.ffimg) { const u = resolveAsset(el.dataset.ffimgId); if (u) el.dataset.ffimg = u; else missing++; }
     delete el.dataset.fimgId; delete el.dataset.ffimgId;
     for (const k of ['fimg', 'ffimg']) if (el.dataset[k] && !safeImg(el.dataset[k])) { delete el.dataset[k]; delete el.dataset[k + 'm']; delete el.dataset[k + 't']; }
     poster.append(el);
@@ -686,6 +702,7 @@ function load(d) {
     }
   }
   select(null);
+  return missing;
 }
 
 // 變形：寬高縮放（負值＝翻轉）、傾斜、透視，存在 data-*，組成 transform；旋轉另用 rotate 屬性（舊檔相容）
@@ -736,6 +753,7 @@ $('panel').addEventListener('input', syncVals);
 
 // 復原／重做存的是不含 base64 的輕量快照（最多 40 步），圖片本體存於 assets / IndexedDB
 let hist = [], redoHist = [], cur = null, timer = 0;
+let savePaused = '', otherTab = false;   // 任一成立時 commit 不寫入 localStorage，避免蓋掉好的存檔
 function syncHist() {
   $('undo').disabled = !hist.length;
   $('redo').disabled = !redoHist.length;
@@ -753,6 +771,8 @@ function commit(restored) {
     cur = d;
   }
   syncHist();
+  const hold = otherTab ? '⚠ 另一個分頁已修改這張海報，本分頁暫停自動存檔' : savePaused;
+  if (hold) { $('warn').textContent = hold; return; }
   try { localStorage.poster = idbReady ? d : data(true); $('warn').textContent = ''; }
   catch { $('warn').textContent = '⚠ 無法自動存檔（內容太大，或瀏覽器停用了儲存）'; }
 }
@@ -765,6 +785,20 @@ function save() {
   timer = setTimeout(commit, 400);
 }
 addEventListener('pagehide', () => { if (timer) commit(); });
+
+// 兩個分頁共用同一份存檔：別的分頁存檔後，本分頁先停止寫入，回到本分頁時再問要留哪一份
+function askOtherTab() {
+  if (!otherTab || !document.hasFocus()) return;
+  if (confirm('另一個分頁已修改這張海報。\n\n確定：載入另一個分頁的版本\n取消：保留本分頁的內容，並覆蓋存檔')) { location.reload(); return; }
+  otherTab = false;
+  commit();
+}
+addEventListener('storage', e => {
+  if (e.key !== 'poster' || !e.newValue || e.newValue === cur) return;
+  otherTab = true;
+  askOtherTab();
+});
+addEventListener('focus', askOtherTab);
 
 function clearPendingOp() {
   if (!pendingOp) return;
@@ -2963,8 +2997,12 @@ addEventListener('click', e => {
 for (const k of KEYS) $(k).onchange = render;
 addEventListener('resize', layoutRender);
 initAssetsFromIDB().then(() => {
-  try { const d = JSON.parse(localStorage.poster || 'null'); if (d) load(d); else select(null); } catch { select(null); }
+  let missing = 0;
+  try { const d = JSON.parse(localStorage.poster || 'null'); if (d) missing = load(d); else select(null); } catch { select(null); }
   layoutRender();
-  commit(true);   // 開啟時的狀態直接當成起點，不算一步
+  if (missing && !confirm(`有 ${missing} 張圖片讀不到。\n\n確定：不要這些圖片，繼續編輯\n取消：保留原存檔並暫停自動存檔，稍後重新整理再試`))
+    $('warn').textContent = savePaused = '⚠ 有圖片讀不到，已暫停自動存檔以保留原稿；請重新整理再試';
+  cur = data(false);   // 開啟時的狀態直接當成起點，不算一步；也不寫回存檔，否則只是開第二個分頁就會被當成有修改
+  syncHist();
 });
 </script>
